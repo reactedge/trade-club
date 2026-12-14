@@ -25,7 +25,7 @@ export default function Privacy() {
           </p>
           <p>
             When you
-            bookmark a trader, we store their website address in your browser’s
+            bookmark a trader, we store their directory ID in your browser’s
             local storage. Remove a bookmark by selecting it again, or clear
             this site’s data to remove all saved traders.
           </p>

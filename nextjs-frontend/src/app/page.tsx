@@ -1,3 +1,4 @@
+import DirectoryResults from "@/components/directory/DirectoryResults";
 import type { Metadata } from "next";
 import { ReactEdgeWidget } from "@reactedge/nextjs-adapter/components";
 import DirectoryProvider from "@/components/directory/DirectoryProvider";
@@ -32,9 +33,9 @@ export default function Home() {
         <main>
           <Intro />
           <div className="tc-wrap">
-            <div id="trades">
+            <DirectoryResults>
               <ReactEdgeWidget widgetInstance="sellerlisting" />
-            </div>
+            </DirectoryResults>
             <HowItWorks />
           </div>
         </main>

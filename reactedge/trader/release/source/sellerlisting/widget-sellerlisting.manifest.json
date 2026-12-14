@@ -1,8 +1,8 @@
 {
   "widget": "sellerlisting",
-  "version": "0.0.3",
-  "hash": "sha256-bdhuF+L9wAfIL2j+PXkr0qJhSX57oVUQPwbbf3J+bR4=",
+  "version": "0.0.4",
+  "hash": "sha256-zGy1BZwwFcAIH5E2pi2HGSLBp4UMgG6k5GL4ebOuFoQ=",
   "cssFilename": "widget-sellerlisting.css",
   "filename": "index.js",
-  "built_at": "2026-12-14T17:11:48.799Z"
+  "built_at": "2026-12-14T18:48:28.085Z"
 }
