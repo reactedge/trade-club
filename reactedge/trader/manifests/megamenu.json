@@ -1,0 +1,23 @@
+{
+  "id": "megamenu",
+  "widget": "megamenu",
+  "src": "index.js",
+  "ssr": {
+    "css": null,
+    "strategy": "static"
+  },
+  "contract": {
+    "data": {
+      "items": []
+    },
+    "settings": {
+      "theme": {
+        "urlSuffix": ".html",
+        "dropdownLayouts": {
+          "/gear": "tiles"
+        }
+      }
+    }
+  },
+  "contractFile": "default.json"
+}

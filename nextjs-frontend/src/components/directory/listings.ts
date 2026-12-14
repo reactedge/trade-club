@@ -1,48 +1,27 @@
-import { Hammer, House, PaintRoller, Trees, Wrench, Zap } from "lucide-react";
+import { Hammer, House, MapPin, PaintRoller, Trees, Wrench, Zap } from "lucide-react";
+import manifest from "../../../../reactedge/trader/manifests/sellerfinder.json";
 
-export const listings = [
-  {
-    trade: "Plumbers",
-    icon: Wrench,
-    name: "Finch Plumbing",
-    services: "Bathrooms, kitchens, boilers and central heating",
-    url: "https://www.finch.limited/",
-  },
-  {
-    trade: "Electricians",
-    icon: Zap,
-    name: "NCD Electrical",
-    services: "Rewiring, sockets, lighting and electrical fault finding",
-    url: "https://www.ncdelectrical.com/",
-  },
-  {
-    trade: "Carpenters",
-    icon: Hammer,
-    name: "Poole Outbuildings & Carpentry Services",
-    services: "Custom outbuildings, carpentry and woodwork",
-    url: "https://www.pooleoutbuildings.co.uk/",
-  },
-  {
-    trade: "Roofers",
-    icon: House,
-    name: "S Miller Roofing",
-    services: "Pitched roofs, slating, tiling and leadwork",
-    url: "https://www.rooferspoole.co.uk/",
-  },
-  {
-    trade: "Decorators",
-    keywords: "painter",
-    icon: PaintRoller,
-    name: "PM Decorating",
-    services: "Painting, spray finishes and dustless sanding",
-    url: "https://pmdecorating.com/",
-  },
-  {
-    trade: "Landscapers",
-    keywords: "landscaping gardener",
-    icon: Trees,
-    name: "SW Gardening",
-    services: "Garden design, patios, paving, fencing and decking",
-    url: "https://swgardening.co.uk/",
-  },
-];
+const icons: Record<string, typeof Wrench> = {
+  Plumbers: Wrench,
+  Electricians: Zap,
+  Carpenters: Hammer,
+  Roofers: House,
+  Decorators: PaintRoller,
+  Landscapers: Trees,
+};
+
+const keywords: Record<string, string> = {
+  Decorators: "painter",
+  Landscapers: "landscaping gardener",
+};
+
+export const demoSellers = manifest.contract.data.sellers;
+
+export const listings = demoSellers.map((seller) => ({
+  trade: seller.category,
+  icon: icons[seller.category] ?? MapPin,
+  name: seller.name,
+  services: seller.description,
+  url: seller.website,
+  keywords: keywords[seller.category],
+}));

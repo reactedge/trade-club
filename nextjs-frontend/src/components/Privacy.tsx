@@ -18,7 +18,13 @@ export default function Privacy() {
         <article className="tc-policy">
           <h2>Searches and saved traders</h2>
           <p>
-            Your browser searches the directory on this device. When you
+            The directory uses Google Maps to show nearby traders. When you
+            search the map, your browser sends the postcode to Google to
+            find its location. Trade and business name searches run on
+            your device.
+          </p>
+          <p>
+            When you
             bookmark a trader, we store their website address in your browser’s
             local storage. Remove a bookmark by selecting it again, or clear
             this site’s data to remove all saved traders.

@@ -3,7 +3,8 @@ export default function HowItWorks() {
     <section id="guide">
       <h2>How it works</h2>
       <p>
-        Search by trade, job or business name. Bookmark traders to compare
+        Search the map by postcode or browse the directory by trade, job or
+        business name. Bookmark traders in the directory to compare
         them on this device, then visit their websites to discuss your
         project and request quotes.
       </p>
