@@ -1,0 +1,13 @@
+{
+  "data": {
+    "country": "gb",
+    "title": "Business Reviews",
+    "layout": "horizontal",
+    "showBusinessName": false
+  },
+  "integration": {
+    "requires": [
+      "googleMaps"
+    ]
+  }
+}

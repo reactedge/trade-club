@@ -14,7 +14,7 @@ export default function Intro() {
   return (
     <section className="tc-hero" aria-labelledby="finder-title">
       <div className="tc-wrap tc-finder">
-        <div>
+        <div className="tc-finder-intro">
           <p className="tc-location"><MapPin size={18} /> Poole, Dorset</p>
           <h1 id="finder-title">Find a local tradesperson<span>.</span></h1>
           <p>

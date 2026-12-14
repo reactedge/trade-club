@@ -1,5 +1,5 @@
 import DirectoryResults from "@/components/directory/DirectoryResults";
-import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/page-metadata";
 import { ReactEdgeWidget } from "@reactedge/nextjs-adapter/components";
 import DirectoryProvider from "@/components/directory/DirectoryProvider";
 import SiteHeader from "@/components/directory/SiteHeader";
@@ -8,21 +8,12 @@ import HowItWorks from "@/components/directory/HowItWorks";
 import SiteFooter from "@/components/directory/SiteFooter";
 import "./directory.css";
 
-const title = "Trader Club | Find local tradespeople in Poole";
-const description =
-  "Search for tradespeople serving Poole, Dorset. Browse services, save businesses and contact them directly.";
-
-export const metadata: Metadata = {
-  title: { absolute: title },
-  description,
-  openGraph: {
-    siteName: "Trader Club",
-    title,
-    description,
-    locale: "en_GB",
-    type: "website",
-  },
-};
+export const metadata = pageMetadata({
+  path: "/",
+  title: "Find local tradespeople in Poole, Dorset",
+  description:
+    "Search by postcode or browse by trade to find plumbers, electricians and other tradespeople serving Poole. Save businesses and visit their websites for quotes.",
+});
 
 export default function Home() {
   return (

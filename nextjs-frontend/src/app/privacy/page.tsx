@@ -1,17 +1,13 @@
-import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/page-metadata";
 import Privacy from "@/components/Privacy";
 import InfoPage from "@/components/directory/InfoPage";
 
-const title = "Privacy policy | Trader Club";
-const description =
-  "Learn how Trader Club handles saved traders, contact messages and optional analytics.";
-
-export const metadata: Metadata = {
-  title: { absolute: title },
-  description,
-  alternates: { canonical: "/privacy" },
-  openGraph: { title, description, siteName: "Trader Club", url: "/privacy" },
-};
+export const metadata = pageMetadata({
+  path: "/privacy",
+  title: "Privacy policy",
+  description:
+    "Learn how Trader Club handles postcode searches, saved traders and contact messages, and how to manage your analytics choices.",
+});
 
 export default function PrivacyPage() {
   return (

@@ -1,4 +1,4 @@
-name: Sync French Tutor ReactEdge Artifacts
+name: Sync Trader ReactEdge Artifacts
 
 on:
   workflow_call:
@@ -38,7 +38,7 @@ jobs:
           from pathlib import Path
 
           root = Path("reactedge")
-          site = root / "frenchtutor"
+          site = root / "trader"
           source = site / "release/source"
           artifacts = [site / "registry.json", *source.glob("react-shared@*.iife.js")]
           widgets = set()
@@ -63,4 +63,4 @@ jobs:
             --exclude='.git' \
             --exclude='.env*' \
             --exclude='node_modules/' \
-            reactedge/ "$SSH_USER@$SSH_HOST:/var/www/french-tutor/reactedge/"
+            reactedge/ "$SSH_USER@$SSH_HOST:/var/www/trader/reactedge/"

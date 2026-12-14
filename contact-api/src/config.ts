@@ -26,7 +26,7 @@ export const config: Config = {
     frontendUrl: process.env.FRONTEND_URL ?? 'http://localhost:3000',
     route: { servicePrefix: process.env.SERVICE_PREFIX ?? '' },
     allowedOrigins: splitList(process.env.CONTACT_ALLOWED_ORIGINS ??
-        'cafefrenchclub.co.uk'),
+        'tradehome.club'),
     turnstile: {
         secret: process.env.CLOUDFLARE_TURNSTILE_SECRET,
     },
@@ -41,6 +41,6 @@ export const config: Config = {
         fileURLToPath(new URL('../contact-submissions.sqlite', import.meta.url)),
     observability: {
         otelHost: (process.env.OTEL_HOST ?? 'http://localhost:4318').replace(/\/+$/, ''),
-        serviceName: process.env.OTEL_SERVICE_NAME ?? 'reactedge-contact',
+        serviceName: process.env.OTEL_SERVICE_NAME ?? 'tradehome-contact',
     },
 };

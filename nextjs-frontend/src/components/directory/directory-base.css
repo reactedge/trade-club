@@ -3,9 +3,6 @@
   color: var(--tc-text);
   font-family: var(--font-geist-sans), Arial, sans-serif;
 }
-body:has(.tc-home) > .site-footer {
-  display: none;
-}
 body:has(.tc-home) aside[aria-labelledby="cookie-consent-title"] {
   padding: 16px;
 }

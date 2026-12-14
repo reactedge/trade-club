@@ -1,17 +1,13 @@
-import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/page-metadata";
 import Contact from "@/components/Contact";
 import InfoPage from "@/components/directory/InfoPage";
 
-const title = "Contact Trader Club";
-const description =
-  "Get in touch about a Poole business listing, report incorrect details or ask a question about Trader Club.";
-
-export const metadata: Metadata = {
-  title: { absolute: title },
-  description,
-  alternates: { canonical: "/contact" },
-  openGraph: { title, description, siteName: "Trader Club", url: "/contact" },
-};
+export const metadata = pageMetadata({
+  path: "/contact",
+  title: "Contact us about a Poole business listing",
+  description:
+    "Contact Trader Club to list your business in the Poole directory, correct a phone number or ask a question about a listing.",
+});
 
 export default function ContactPage() {
   return (

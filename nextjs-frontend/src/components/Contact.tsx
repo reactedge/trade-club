@@ -6,7 +6,7 @@ import ContentCard from "./directory/ContentCard";
 export default function Contact() {
   return (
     <>
-      <div className="tc-copy">
+      <div className="tc-copy tc-contact-copy">
         <p className="tc-location"><MapPin size={18} /> Poole, Dorset</p>
         <h1>Contact us<span>.</span></h1>
         <p>

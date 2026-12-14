@@ -1,4 +1,39 @@
 {
+  "megamenu": {
+    "active": true,
+    "contract": "default.json",
+    "ssr": {
+      "strategy": "static"
+    }
+  },
+  "usp": {
+    "active": true,
+    "contract": "default.json",
+    "ssr": {
+      "strategy": "static"
+    }
+  },
+  "contactus": {
+    "active": true,
+    "contract": "default.json",
+    "ssr": {
+      "strategy": "static"
+    }
+  },
+  "googlereviews": {
+    "active": true,
+    "contract": "default.json",
+    "ssr": {
+      "strategy": "static"
+    }
+  },
+  "categoryfaq": {
+    "active": true,
+    "contract": "default.json",
+    "ssr": {
+      "strategy": "static"
+    }
+  },
   "sellerfinder": {
     "active": true,
     "contract": "default.json",

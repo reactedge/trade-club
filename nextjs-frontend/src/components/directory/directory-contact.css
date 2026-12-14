@@ -1,3 +1,19 @@
+.tc-contact-copy::after {
+  content: "";
+  display: block;
+  margin-top: 24px;
+  aspect-ratio: 840 / 510;
+  background: url("/poole.svg") center / contain no-repeat;
+  border-radius: 0 0 16px 16px;
+}
+
+@media (max-width: 840px) {
+  .tc-contact-copy::after {
+    width: min(72%, 300px);
+    margin: 0 0 0 auto;
+  }
+}
+
 .tc-info .reactedge-contactus {
   --cta-bg: var(--tc-action);
   --cta-bg-hover: var(--tc-action-hover);

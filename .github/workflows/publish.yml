@@ -1,4 +1,4 @@
-name: Publish Café French Club
+name: Publish Trader Club
 
 on:
   push:
@@ -10,20 +10,15 @@ permissions:
   contents: read
 
 concurrency:
-  group: cafe-french-club-production
+  group: trader-production
   cancel-in-progress: false
 
 jobs:
-  deploy-vocabulary-api:
-    uses: ./.github/workflows/deploy-vocabulary-api.yml
-    secrets: inherit
-
   deploy-contact-api:
     uses: ./.github/workflows/deploy-contact-api.yml
     secrets: inherit
 
   sync-reactedge:
-    needs: deploy-vocabulary-api
     uses: ./.github/workflows/deploy-reactedge.yml
     secrets: inherit
 
@@ -67,16 +62,16 @@ jobs:
             --exclude "node_modules" \
             --exclude ".next" \
             nextjs-frontend/ \
-            "$SSH_USER@$SSH_HOST:/var/www/french-tutor/nextjs-frontend/"
+            "$SSH_USER@$SSH_HOST:/var/www/trader/nextjs-frontend/"
 
       - name: Install, build and restart
         run: |
           ssh "$SSH_USER@$SSH_HOST" 'bash -se' << 'EOF'
             set -eu
-            cd /var/www/french-tutor/nextjs-frontend
+            cd /var/www/trader/nextjs-frontend
 
             pnpm install --frozen-lockfile
             pnpm run build
-            pm2 startOrRestart ecosystem.config.cjs --only french-tutor-frontend --update-env
+            pm2 startOrRestart ecosystem.config.cjs --only trader-frontend --update-env
             pm2 save
           EOF

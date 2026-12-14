@@ -1,8 +1,8 @@
 module.exports = {
     apps: [
         {
-            name: "french-tutor-frontend",
-            cwd: "/var/www/french-tutor/nextjs-frontend",
+            name: "trader-frontend",
+            cwd: "/var/www/trader/nextjs-frontend",
             script: "pnpm",
             interpreter: "none",
             args: "start",

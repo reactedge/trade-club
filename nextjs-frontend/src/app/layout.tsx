@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
 import { ReactEdgeProvider } from "@reactedge/nextjs-adapter/integrations";
 import "./globals.css";
-import Footer from "@/components/footer/Footer";
+import { siteName } from "@/lib/page-metadata";
 import CookieConsent from "@/components/cookieconsent/CookieConsent";
 import { getSiteUrl } from "@/lib/site-config";
 
@@ -18,21 +18,8 @@ const geistMono = Geist_Mono({
 
 export const metadata: Metadata = {
   metadataBase: new URL(getSiteUrl()),
-  title: {
-    default: "French Lessons in Poole | Café French Club",
-    template: "%s | Café French Club",
-  },
-  description:
-    "Learn conversational French in Poole with a native French tutor. Enjoy games, puzzles and speaking practice. Group lessons £5, private lessons £20 per hour.",
-  openGraph: {
-    siteName: "Café French Club",
-    title: "French Lessons in Poole | Café French Club",
-    description:
-      "Learn conversational French through games, puzzles and speaking practice.",
-    url: getSiteUrl(),
-    locale: "en_GB",
-    type: "website",
-  },
+  title: siteName,
+  description: "Trader Club is a directory of local tradespeople serving Poole, Dorset.",
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
@@ -45,7 +32,6 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         <div className="flex-1">
           <ReactEdgeProvider>{children}</ReactEdgeProvider>
         </div>
-        <Footer />
         <CookieConsent />
       </body>
     </html>

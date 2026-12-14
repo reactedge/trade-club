@@ -8,6 +8,15 @@
   gap: 5%;
   align-items: center;
 }
+.tc-finder-intro::after {
+  content: "";
+  display: block;
+  width: min(80%, 350px);
+  aspect-ratio: 840 / 510;
+  margin-left: auto;
+  background: url("/poole.svg") center / contain no-repeat;
+  border-radius: 0 0 16px 16px;
+}
 .tc-finder a {
   display: inline-block;
   margin-top: 20px;
@@ -43,7 +52,23 @@
   }
 }
 
+@media (min-width: 741px) and (max-width: 950px) {
+  .tc-finder-intro {
+    padding-right: 40%;
+    position: relative;
+  }
+  .tc-finder-intro::after {
+    position: absolute;
+    right: 0;
+    bottom: 0;
+    width: 38%;
+  }
+}
+
 @media (max-width: 740px) {
+  .tc-finder-intro::after {
+    width: min(58%, 240px);
+  }
   .tc-hero h1 + p {
     max-width: 100%;
     font-size: 17px;
