@@ -1,46 +1,13 @@
 "use client";
 
-import {
-  createContext,
-  useContext,
-  useState,
-  useSyncExternalStore,
-  type ReactNode,
-} from "react";
-
-const storageKey = "trader-club:saved";
-
-function subscribe(refresh: () => void) {
-  window.addEventListener(storageKey, refresh);
-  return () => window.removeEventListener(storageKey, refresh);
-}
-
-function getSaved() {
-  return localStorage.getItem(storageKey) || "";
-}
+import { createContext, useContext, type ReactNode } from "react";
+import { useBookmarks } from "./useBookmarks";
+import { useDirectoryView } from "./useDirectoryView";
 
 function useDirectoryState() {
-  const [input, setInput] = useState("");
-  const [query, setQuery] = useState("");
-  const [savedOnly, setSavedOnly] = useState(false);
-  const stored = useSyncExternalStore(subscribe, getSaved, () => "");
-  const saved = new Set(stored.split("|").filter(Boolean));
-
-  function toggle(url: string) {
-    if (saved.has(url)) saved.delete(url);
-    else saved.add(url);
-    localStorage.setItem(storageKey, [...saved].join("|"));
-    window.dispatchEvent(new Event(storageKey));
-  }
-
-  function showResults(value: string, shortlist = false) {
-    setInput(value);
-    setQuery(value.trim());
-    setSavedOnly(shortlist);
-    document.getElementById("results")?.focus();
-  }
-
-  return { input, setInput, query, savedOnly, saved, toggle, showResults };
+  const bookmarks = useBookmarks();
+  const view = useDirectoryView();
+  return { ...bookmarks, ...view };
 }
 
 const DirectoryContext = createContext<ReturnType<typeof useDirectoryState> | null>(

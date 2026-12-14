@@ -5,12 +5,12 @@ import { Bookmark } from "lucide-react";
 import { useDirectory } from "./DirectoryProvider";
 
 function SavedButton() {
-  const { saved, showResults } = useDirectory();
+  const { saved, savedOnly, showSaved } = useDirectory();
 
   return (
-    <button onClick={() => showResults("", true)}>
+    <button aria-pressed={savedOnly} onClick={() => showSaved(!savedOnly)}>
       <Bookmark size={18} /> Saved
-      {saved.size > 0 && " (" + saved.size + ")"}
+      {saved.length > 0 && " (" + saved.length + ")"}
     </button>
   );
 }
@@ -22,7 +22,7 @@ export default function SiteHeader({ directory = false }: { directory?: boolean 
         Trader<span>Club</span>
       </Link>
       <nav>
-        <Link href="/#trades">Browse trades</Link>
+        {directory ? <a href="#trades">Browse trades</a> : <Link href="/#trades">Browse trades</Link>}
         <Link href="/#guide">How it works</Link>
         {directory ? <SavedButton /> : <Link className="tc-back" href="/">Directory</Link>}
       </nav>

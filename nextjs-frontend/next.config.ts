@@ -1,7 +1,7 @@
 import type { NextConfig } from "next";
 import path from "node:path";
 
-process.env.STORE_NAME ||= "frenchtutor";
+process.env.STORE_NAME ||= "trader";
 
 export default async function nextConfig(): Promise<NextConfig> {
   const { default: widgetAliases } = await import("@reactedge/nextjs-adapter/widget-loaders");

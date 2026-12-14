@@ -1,45 +1,31 @@
-"use client";
+import { readFileSync } from "node:fs";
+import { join } from "node:path";
+import { ReactEdgeWidget } from "@reactedge/nextjs-adapter/components";
+import { MapPin } from "lucide-react";
+import SellerFinderTheme from "./SellerFinderTheme";
 
-import { ArrowRight, MapPin, Search } from "lucide-react";
-import { useDirectory } from "./DirectoryProvider";
+// ReactEdge needs CSS text to style the widget inside its shadow root.
+const finderStyles = readFileSync(
+  join(process.cwd(), "src/components/directory/seller-finder-theme.css"),
+  "utf8",
+);
 
 export default function Intro() {
-  const { input, setInput, showResults } = useDirectory();
-
   return (
-    <section className="tc-hero">
-      <div className="tc-wrap">
-        <p className="tc-location">
-          <MapPin size={18} /> Poole, Dorset
-        </p>
-        <h1>
-          Find a local
-          <br />
-          tradesperson<span>.</span>
-        </h1>
-        <p>
-          From small repairs to full renovations, find the right trade for
-          your home.
-        </p>
-        <form
-          role="search"
-          onSubmit={(event) => {
-            event.preventDefault();
-            showResults(input);
-          }}
-        >
-          <Search size={22} />
-          <input
-            aria-label="Trade, service or business"
-            type="search"
-            placeholder="Search trades or services"
-            value={input}
-            onChange={(event) => setInput(event.target.value)}
-          />
-          <button>
-            Search <ArrowRight size={19} />
-          </button>
-        </form>
+    <section className="tc-hero" aria-labelledby="finder-title">
+      <div className="tc-wrap tc-finder">
+        <div>
+          <p className="tc-location"><MapPin size={18} /> Poole, Dorset</p>
+          <h1 id="finder-title">Find a local tradesperson<span>.</span></h1>
+          <p>
+            Enter a postcode to find nearby traders. Map pins show approximate
+            postcode areas. Check coverage with each business.
+          </p>
+          <a href="#trades">Search by trade or service</a>
+        </div>
+        <SellerFinderTheme styles={finderStyles}>
+          <ReactEdgeWidget widgetInstance="sellerfinder" />
+        </SellerFinderTheme>
       </div>
     </section>
   );
