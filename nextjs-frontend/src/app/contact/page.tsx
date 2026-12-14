@@ -1,33 +1,22 @@
-import SiteHeader from "@/components/common/SiteHeader";
-import Main from "@/components/common/Main";
-import Intro from "@/components/Intro";
-import Contact from "@/components/Contact";
-import Faq from "@/components/faq/Faq";
-
 import type { Metadata } from "next";
+import Contact from "@/components/Contact";
+import InfoPage from "@/components/directory/InfoPage";
+
+const title = "Contact Trader Club";
+const description =
+  "Get in touch about a Poole business listing, report incorrect details or ask a question about Trader Club.";
 
 export const metadata: Metadata = {
-  title: "Contact Your French Tutor in Poole",
-  description:
-    "Get in touch with Café French Club to discuss French lessons, availability and taster sessions. Discover a relaxed way to learn French in Poole.",
-  alternates: {
-    canonical: "/contact",
-  },
+  title: { absolute: title },
+  description,
+  alternates: { canonical: "/contact" },
+  openGraph: { title, description, siteName: "Trader Club", url: "/contact" },
 };
 
-export default function Home() {
+export default function ContactPage() {
   return (
-    <>
-      <SiteHeader />
-      <Main>
-        <Contact />
-        <Intro />
-        <Faq
-          title="Ready to start speaking French?"
-          description="Find out how to get in touch, arrange your first lesson and choose the learning format that suits you."
-          entityId="contact"
-        />
-      </Main>
-    </>
+    <InfoPage>
+      <Contact />
+    </InfoPage>
   );
 }

@@ -1,5 +1,12 @@
 import type { Metadata } from "next";
-import Directory from "./Directory";
+import DirectoryProvider from "@/components/directory/DirectoryProvider";
+import SiteHeader from "@/components/directory/SiteHeader";
+import Intro from "@/components/directory/Intro";
+import BrowseTrades from "@/components/directory/BrowseTrades";
+import TraderResults from "@/components/directory/TraderResults";
+import HowItWorks from "@/components/directory/HowItWorks";
+import SiteFooter from "@/components/directory/SiteFooter";
+import "./directory.css";
 
 const title = "Trader Club | Find local tradespeople in Poole";
 const description =
@@ -18,5 +25,21 @@ export const metadata: Metadata = {
 };
 
 export default function Home() {
-  return <Directory />;
+  return (
+    <div className="tc-home" id="top">
+      <link rel="icon" sizes="any" type="image/svg+xml" href="/trader.svg" />
+      <DirectoryProvider>
+        <SiteHeader directory />
+        <main>
+          <Intro />
+          <div className="tc-wrap">
+            <BrowseTrades />
+            <TraderResults />
+            <HowItWorks />
+          </div>
+        </main>
+      </DirectoryProvider>
+      <SiteFooter />
+    </div>
+  );
 }

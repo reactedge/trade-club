@@ -9,5 +9,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
         { url: `${baseUrl}/lessons` },
         { url: `${baseUrl}/culture` },
         { url: `${baseUrl}/contact` },
+        { url: `${baseUrl}/privacy` },
     ];
 }

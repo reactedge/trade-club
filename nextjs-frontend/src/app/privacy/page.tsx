@@ -1,27 +1,22 @@
-import SiteHeader from "@/components/common/SiteHeader";
-import Main from "@/components/common/Main";
-import Intro from "@/components/Intro";
-
 import type { Metadata } from "next";
 import Privacy from "@/components/Privacy";
+import InfoPage from "@/components/directory/InfoPage";
+
+const title = "Privacy policy | Trader Club";
+const description =
+  "Learn how Trader Club handles saved traders, contact messages and optional analytics.";
 
 export const metadata: Metadata = {
-  title: "Contact Your French Tutor in Poole",
-  description:
-    "Get in touch with Café French Club to discuss French lessons, availability and taster sessions. Discover a relaxed way to learn French in Poole.",
-  alternates: {
-    canonical: "/contact",
-  },
+  title: { absolute: title },
+  description,
+  alternates: { canonical: "/privacy" },
+  openGraph: { title, description, siteName: "Trader Club", url: "/privacy" },
 };
 
-export default function Home() {
+export default function PrivacyPage() {
   return (
-    <>
-      <SiteHeader />
-      <Main>
-        <Privacy />
-        <Intro />
-      </Main>
-    </>
+    <InfoPage>
+      <Privacy />
+    </InfoPage>
   );
 }

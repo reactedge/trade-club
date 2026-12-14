@@ -4,6 +4,7 @@ import {ContactError, type Enquiry} from './types';
 export class ContactPayload {
     private static readonly categories = new Set([
         '', 'one-to-one', 'group', 'availability', 'general',
+        'listing', 'correction', 'privacy',
         'tutor-online', 'tutor-in-person', 'tutor-both', 'tutor-unsure',
     ]);
 

@@ -9,21 +9,21 @@
   },
   "contract": {
     "data": {
-      "title": "Contact us",
-      "intro": "Interested in French lessons? Ask about one-to-one tuition, small groups or available times.",
+      "title": "Send a message",
+      "intro": "Include the business name if your question is about a listing.",
       "endpoint": "/api/send/message",
       "categories": [
         {
-          "value": "one-to-one",
-          "label": "One-to-one lessons"
+          "value": "listing",
+          "label": "Add or update a listing"
         },
         {
-          "value": "group",
-          "label": "Small-group lessons"
+          "value": "correction",
+          "label": "Report incorrect details"
         },
         {
-          "value": "availability",
-          "label": "Lesson availability"
+          "value": "privacy",
+          "label": "Privacy request"
         },
         {
           "value": "general",
