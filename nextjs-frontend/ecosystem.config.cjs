@@ -8,7 +8,7 @@ module.exports = {
             args: "start",
             env: {
                 NODE_ENV: "production",
-                PORT: 3002,
+                PORT: 3005,
             },
         },
     ],
