@@ -1,39 +1,14 @@
-const storageKey = "trader-club:saved";
-let temporarySaved: string | undefined;
+import { createBrowserStorage } from "@/lib/browserStorage";
 
-export function subscribeToBookmarks(refresh: () => void) {
-  function onStorage(event: StorageEvent) {
-    if (event.key === storageKey || event.key === null) refresh();
-  }
+const storage = createBrowserStorage("trader-club:saved", "");
 
-  window.addEventListener(storageKey, refresh);
-  window.addEventListener("storage", onStorage);
-  return () => {
-    window.removeEventListener(storageKey, refresh);
-    window.removeEventListener("storage", onStorage);
-  };
-}
+export const subscribeToBookmarks = storage.subscribe;
+export const bookmarksAreTemporary = storage.isTemporary;
 
 export function readBookmarks() {
-  try {
-    return temporarySaved ?? localStorage.getItem(storageKey) ?? "";
-  } catch {
-    return "";
-  }
-}
-
-export function bookmarksAreTemporary() {
-  return temporarySaved !== undefined;
+  return storage.read() ?? "";
 }
 
 export function writeBookmarks(ids: Set<string>) {
-  const value = [...ids].join("|");
-  try {
-    localStorage.setItem(storageKey, value);
-    temporarySaved = undefined;
-  } catch {
-    temporarySaved = value;
-  }
-  // The browser only sends storage events to other tabs.
-  window.dispatchEvent(new Event(storageKey));
+  storage.write([...ids].join("|"));
 }

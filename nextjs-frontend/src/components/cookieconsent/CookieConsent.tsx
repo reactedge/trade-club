@@ -2,41 +2,17 @@
 
 import { useSyncExternalStore } from "react";
 import { GoogleTagManager } from "@next/third-parties/google";
+import { createBrowserStorage } from "@/lib/browserStorage";
 import "./CookieConsent.css";
 
-type Consent = "accepted" | "rejected";
-
-let temporaryConsent: Consent | undefined;
-
-function readConsent() {
-    try {
-        return temporaryConsent ?? localStorage.getItem("analytics-consent");
-    } catch {
-        return "rejected";
-    }
-}
-
-function subscribe(refresh: () => void) {
-    window.addEventListener("analytics-consent", refresh);
-    window.addEventListener("storage", refresh);
-    return () => {
-        window.removeEventListener("analytics-consent", refresh);
-        window.removeEventListener("storage", refresh);
-    };
-}
-
-function updateConsent(value: Consent) {
-    try {
-        localStorage.setItem("analytics-consent", value);
-        temporaryConsent = undefined;
-    } catch {
-        temporaryConsent = value;
-    }
-    window.dispatchEvent(new Event("analytics-consent"));
-}
+const consentStorage = createBrowserStorage("analytics-consent", "rejected");
 
 export default function CookieConsent() {
-    const consent = useSyncExternalStore(subscribe, readConsent, () => undefined);
+    const consent = useSyncExternalStore(
+        consentStorage.subscribe,
+        consentStorage.read,
+        () => undefined,
+    );
     if (consent === undefined) return null;
 
     if (consent === "accepted") {
@@ -64,7 +40,7 @@ export default function CookieConsent() {
                 <button
                     type="button"
                     className="cookie-consent-reject"
-                    onClick={() => updateConsent("rejected")}
+                    onClick={() => consentStorage.write("rejected")}
                 >
                     Reject analytics
                 </button>
@@ -72,7 +48,7 @@ export default function CookieConsent() {
                 <button
                     type="button"
                     className="cookie-consent-accept"
-                    onClick={() => updateConsent("accepted")}
+                    onClick={() => consentStorage.write("accepted")}
                 >
                     Accept analytics
                 </button>

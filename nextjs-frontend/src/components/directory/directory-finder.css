@@ -1,0 +1,51 @@
+.tc-hero {
+  background: var(--tc-tint);
+  padding: clamp(32px, 4vw, 64px) 0;
+}
+.tc-finder {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr);
+  gap: 5%;
+  align-items: center;
+}
+.tc-finder a {
+  display: inline-block;
+  margin-top: 20px;
+  color: var(--tc-accent);
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.tc-map {
+  --background: white;
+  --primary: var(--tc-accent);
+  --accent: var(--tc-highlight);
+  background: white;
+  padding: clamp(12px, 1.5vw, 20px);
+  border-radius: 16px;
+  box-shadow: 0 6px 22px var(--tc-shadow);
+}
+.tc-hero h1 + p,
+#guide > p {
+  font-size: 19px;
+  color: var(--tc-muted);
+  max-width: 440px;
+  line-height: 1.55;
+}
+#guide > p {
+  max-width: 720px;
+}
+
+@media (max-width: 950px) {
+  .tc-finder {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 26px;
+  }
+}
+
+@media (max-width: 740px) {
+  .tc-hero h1 + p {
+    max-width: 100%;
+    font-size: 17px;
+  }
+}

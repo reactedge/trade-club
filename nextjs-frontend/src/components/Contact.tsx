@@ -1,4 +1,4 @@
-import { ContactUs } from "@reactedge/nextjs-adapter/components";
+import ContactForm from "./ContactForm";
 import { ArrowRight, MapPin } from "lucide-react";
 import Link from "next/link";
 import ContentCard from "./directory/ContentCard";
@@ -20,7 +20,7 @@ export default function Contact() {
         <Link href="/#trades">Browse trades <ArrowRight size={18} /></Link>
       </div>
       <ContentCard>
-        <ContactUs />
+        <ContactForm />
         <p className="tc-note">
           Read our <Link href="/privacy">privacy policy</Link> to see how we
           handle your message.
