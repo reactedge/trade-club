@@ -1,8 +1,8 @@
 module.exports = {
   apps: [
     {
-      name: "traders-contact-api",
-      cwd: "/var/www/traders/contact-api",
+      name: "trader-contact-api",
+      cwd: "/var/www/trader/contact-api",
       script: "src/index.ts",
       interpreter: "node",
       node_args: "--import tsx",
