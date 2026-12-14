@@ -19,6 +19,7 @@
   --cta-bg-hover: var(--tc-action-hover);
   --cta-color: white;
   --cta-radius: 9px;
+  --cta-width: auto;
   --cta-padding: 12px 28px;
   --cta-font-size: 16px;
 }
@@ -41,6 +42,7 @@
   outline-offset: 2px;
 }
 .tc-info [data-contact-submit] {
+  min-height: 44px;
   border: 0;
   font-weight: 600;
 }

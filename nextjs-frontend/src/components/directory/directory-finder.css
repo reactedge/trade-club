@@ -52,15 +52,36 @@
   }
 }
 
-@media (min-width: 741px) and (max-width: 950px) {
+@media (min-width: 741px) {
   .tc-finder-intro {
-    padding-right: 40%;
     position: relative;
   }
   .tc-finder-intro::after {
     position: absolute;
     right: 0;
     bottom: 0;
+  }
+}
+
+@media (width > 950px) {
+  .tc-finder-intro {
+    align-self: stretch;
+    --illustration-width: min(80%, 350px);
+    padding-bottom: calc(var(--illustration-width) * 510 / 840);
+  }
+  .tc-finder-intro::after {
+    width: var(--illustration-width);
+  }
+  .tc-map {
+    align-self: end;
+  }
+}
+
+@media (min-width: 741px) and (max-width: 950px) {
+  .tc-finder-intro {
+    padding-right: 40%;
+  }
+  .tc-finder-intro::after {
     width: 38%;
   }
 }

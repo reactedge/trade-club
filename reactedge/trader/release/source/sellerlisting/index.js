@@ -4,7 +4,7 @@
 * version: 0.0.4
 * repository: git@github.com:reactedge/widget-sellerlisting.git
 * tag: unknown
-* commit: 5b450cb61f8338a0c8f97bd316c91f5f7b3c1be2
+* commit: 22325c5324cf9f257ecb7387c3fc7d3567a84a67
 * dirty: true
 */
 import { createContext as e, useContext as t, useEffect as n, useId as r, useState as i } from "react";
