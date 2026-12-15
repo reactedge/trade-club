@@ -14,11 +14,29 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
+  typecheck:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: nextjs-frontend
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - uses: pnpm/action-setup@v4
+        with:
+          package_json_file: nextjs-frontend/package.json
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm run typecheck
+
   deploy-contact-api:
+    needs: typecheck
     uses: ./.github/workflows/deploy-contact-api.yml
     secrets: inherit
 
   sync-reactedge:
+    needs: typecheck
     uses: ./.github/workflows/deploy-reactedge.yml
     secrets: inherit
 

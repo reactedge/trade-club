@@ -11,7 +11,9 @@ import { demoSellers } from "./listings";
 function savedSellers(stored: string) {
   // Older bookmarks used website URLs.
   const keys = new Set(stored.split("|").filter(Boolean));
-  return demoSellers.filter(({ id, website }) => keys.has(id) || keys.has(website));
+  return demoSellers.filter(
+    ({ id, website }) => keys.has(id) || (website !== undefined && keys.has(website)),
+  );
 }
 
 function updateBookmark(id: string, action: "toggle" | "remove") {
