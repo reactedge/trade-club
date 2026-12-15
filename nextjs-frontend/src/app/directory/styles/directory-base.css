@@ -13,6 +13,31 @@ body:has(.tc-home) aside[aria-labelledby="cookie-consent-title"] {
   width: min(88%, 1160px);
   margin: auto;
 }
+#trades .reactedge-sellerlisting .specialityFilter {
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr));
+}
+#trades .reactedge-sellerlisting .specialityFilter button {
+  justify-content: flex-start;
+  padding: 1.25rem 1rem;
+}
+#trades .specialityFilter svg {
+  width: 2.75rem;
+  height: 2.75rem;
+  stroke-width: 1.9;
+}
+#trades .specialityFilter .categoryLabel {
+  font: 750 1.25rem/1.2 var(--font-geist-sans), sans-serif;
+}
+#trades .specialityFilter .categoryLabel small {
+  display: block;
+  margin-top: 0.5rem;
+  color: var(--tc-muted);
+  font: 400 0.875rem/1.5 system-ui, sans-serif;
+  text-wrap: pretty;
+}
+#trades .specialityFilter button[aria-pressed="true"] small {
+  color: var(--tc-tint);
+}
 .tc-location {
   display: flex;
   align-items: center;
