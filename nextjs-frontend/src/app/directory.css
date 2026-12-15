@@ -1,7 +1,7 @@
-@import "../components/directory/directory-palette.css";
-@import "../components/directory/directory-base.css";
-@import "../components/directory/directory-navigation.css";
-@import "../components/directory/directory-finder.css";
-@import "../components/directory/directory-saved.css";
-@import "../components/directory/directory-info.css";
-@import "../components/directory/directory-contact.css";
+@import "../components/directory/styles/directory-palette.css";
+@import "../components/directory/styles/directory-base.css";
+@import "../components/directory/styles/directory-navigation.css";
+@import "../components/directory/styles/directory-finder.css";
+@import "../components/directory/styles/directory-saved.css";
+@import "../components/directory/styles/directory-info.css";
+@import "../components/directory/styles/directory-contact.css";

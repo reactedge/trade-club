@@ -6,7 +6,7 @@ import SellerFinderTheme from "./SellerFinderTheme";
 
 // ReactEdge needs CSS text to style the widget inside its shadow root.
 const finderStyles = readFileSync(
-  join(process.cwd(), "src/components/directory/seller-finder-theme.css"),
+  join(process.cwd(), "src/components/directory/styles/seller-finder-theme.css"),
   "utf8",
 );
 
