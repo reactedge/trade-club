@@ -33,7 +33,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         <div className="flex-1">
           <ReactEdgeProvider>{children}</ReactEdgeProvider>
         </div>
-        <CookieConsent gtmId="GTM-NVXLL2XD" />
+        <CookieConsent gtmId={process.env.NEXT_PUBLIC_GTM_ID} />
       </body>
     </html>
   );

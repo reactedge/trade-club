@@ -31,6 +31,10 @@ environment files before the first release. The contact job restarts the
 existing `contact-api` PM2 process, which must point to the `contact-api`
 directory under this root. The frontend uses `trader-frontend` on port 3002.
 
+To enable analytics after consent, set `NEXT_PUBLIC_GTM_ID` in
+`/var/www/trader/nextjs-frontend/.env` before building. The release workflow
+preserves this file. A missing or blank ID disables Google Tag Manager.
+
 The sync job reads `reactedge/trader/manifests` and transfers the registry,
 shared runtime, manifests, SSR output and corresponding widget releases,
 contracts and assets under `/var/www/trader/reactedge/trader`. Each referenced
