@@ -4075,8 +4075,8 @@ var Q = X().trim().min(1), Js = as({ sellers: rs(as({
 	specialities: [.../* @__PURE__ */ new Set([e, ...t ?? []])]
 }))).refine((e) => new Set(e.map((e) => e.id)).size === e.length) });
 // src/hooks/useSellerResults.ts
-function Ys() {
-	let [e, t] = i(null), [r, a] = i("");
+function Ys(bootstrap) {
+	let [e, t] = i(() => bootstrap ? Js.parse(bootstrap).sellers : null), [r, a] = i("");
 	n(() => {
 		function e(e) {
 			if (!(e instanceof CustomEvent)) return;
@@ -4189,8 +4189,8 @@ function $s({ titleId: e, choices: t, selected: n, select: r }) {
 function ec(e, t) {
 	return e ? "Search to see matching traders." : t ? t === 1 ? "1 seller" : `${t} sellers` : "No sellers found.";
 }
-function tc({ config: e }) {
-	let t = r(), n = Ks(), { waiting: i, visible: s, choices: c, selected: l, select: u } = Ys();
+function tc({ config: e, bootstrap }) {
+	let t = r(), n = Ks(), { waiting: i, visible: s, choices: c, selected: l, select: u } = Ys(bootstrap);
 	return /* @__PURE__ */ o("section", {
 		className: "listing",
 		"aria-labelledby": t,
@@ -4215,7 +4215,7 @@ function tc({ config: e }) {
 				className: "sellerGrid",
 				children: s.map((e) => /* @__PURE__ */ a(Xs, {
 					seller: e,
-					saved: n?.has(e.id)
+					saved: n?.has(e.id) ?? (bootstrap ? false : void 0)
 				}, e.id))
 			})
 		]
@@ -4228,9 +4228,9 @@ function nc() {
 	return e;
 }
 // src/bootstrap/WidgetWrapper.tsx
-var rc = ({ contract: e }) => {
+var rc = ({ contract: e, bootstrap }) => {
 	let t = zs(e, nc());
-	return /* @__PURE__ */ a(tc, { config: t });
+	return /* @__PURE__ */ a(tc, { config: t, bootstrap });
 };
 // src/bootstrap/widget-root.tsx
 function ic({ contract: e, bootstrap: t, hostElement: n }) {
@@ -4255,16 +4255,16 @@ function ac({ container: e, contract: t, bootstrap: n, hydrate: r = !1 }) {
 	r ? c(e, i) : s(e).render(i);
 }
 // src/bootstrap/view/WidgetView.tsx
-var oc = ({ contract: e }) => {
+var oc = ({ contract: e, bootstrap }) => {
 	let t = zs(e);
-	return /* @__PURE__ */ a(tc, { config: t });
+	return /* @__PURE__ */ a(tc, { config: t, bootstrap });
 };
 // src/bootstrap/widget-ssr-component.tsx
-function sc({ contract: e }) {
+function sc({ contract: e, bootstrap }) {
 	return /* @__PURE__ */ a("section", {
 		"aria-label": "Seller listing",
 		className: `reactedge-${Rs}`,
-		children: /* @__PURE__ */ a(oc, { contract: e })
+		children: /* @__PURE__ */ a(oc, { contract: e, bootstrap })
 	});
 }
 export { ac as Widget, sc as WidgetComponent };

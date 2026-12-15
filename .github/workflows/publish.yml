@@ -29,6 +29,8 @@ jobs:
           package_json_file: nextjs-frontend/package.json
       - run: pnpm install --frozen-lockfile
       - run: pnpm run typecheck
+      - run: pnpm run render:sellerlisting
+      - run: git diff --exit-code -- ../reactedge/trader/ssr/sellerlisting/output.json
 
   deploy-contact-api:
     needs: typecheck

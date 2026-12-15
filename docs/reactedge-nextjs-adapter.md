@@ -38,3 +38,16 @@ widget needs a `release/source/<widget>/index.js` module. The browser IIFE
 alone cannot supply the adapter's named `Widget` export. Commit the matching
 module and styles with each new manifest. Rebuild the frontend to refresh
 `.reactedge/loaders.js`.
+
+## Regenerate the seller listing
+
+After changing the SellerFinder catalogue or replacing the SellerListing
+release, run `pnpm run render:sellerlisting` in `nextjs-frontend` with
+Node 22.15+ and commit `reactedge/trader/ssr/sellerlisting/output.json`.
+The publish workflow checks that this file matches the release and catalogue.
+
+The checked-in SellerListing bundle has a local change. Both WidgetComponent
+and Widget must use `bootstrap.sellers` as their initial results and reserve
+the Save controls before browser bookmarks arrive. Preserve that behaviour
+when updating the upstream widget. The finder still sends subsequent searches
+through `reactedge:seller-results`.
