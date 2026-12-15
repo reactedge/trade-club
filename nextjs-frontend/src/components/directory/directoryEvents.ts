@@ -1,3 +1,5 @@
+import { demoSellers } from "./listings";
+
 export function connectBookmarks(sellerIds: string[], toggle: (id: string) => void) {
   function publishBookmarks() {
     window.dispatchEvent(new CustomEvent("reactedge:bookmarks", {
@@ -21,10 +23,26 @@ export function connectBookmarks(sellerIds: string[], toggle: (id: string) => vo
 }
 
 export function connectSellerResults(onSearch: () => void) {
+  // Seed the listing until the finder has a search result to replay.
+  const initialResults = { sellers: demoSellers };
+  function publishInitialResults() {
+    window.dispatchEvent(new CustomEvent("reactedge:seller-results", {
+      detail: initialResults,
+    }));
+  }
+
   function onResults(event: Event) {
-    if (event instanceof CustomEvent && Array.isArray(event.detail?.sellers)) onSearch();
+    if (!(event instanceof CustomEvent) || !Array.isArray(event.detail?.sellers)) return;
+    if (event.detail === initialResults) return;
+    window.removeEventListener("reactedge:request-seller-results", publishInitialResults);
+    onSearch();
   }
 
   window.addEventListener("reactedge:seller-results", onResults);
-  return () => window.removeEventListener("reactedge:seller-results", onResults);
+  window.addEventListener("reactedge:request-seller-results", publishInitialResults);
+  publishInitialResults();
+  return () => {
+    window.removeEventListener("reactedge:seller-results", onResults);
+    window.removeEventListener("reactedge:request-seller-results", publishInitialResults);
+  };
 }
