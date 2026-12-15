@@ -1,0 +1,21 @@
+{
+  "id": "googlereviews",
+  "widget": "googlereviews",
+  "src": "widget-googlereviews@0.0.3.iife.js",
+  "ssr": {
+    "css": null,
+    "strategy": "static"
+  },
+  "contract": {
+    "data": {
+      "country": "gb",
+      "title": "Business Reviews"
+    },
+    "integration": {
+      "requires": [
+        "googleMaps"
+      ]
+    }
+  },
+  "contractFile": "default.json"
+}

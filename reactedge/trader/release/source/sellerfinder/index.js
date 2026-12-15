@@ -1,10 +1,10 @@
 /*!
 * @reactedge-signature
 * widget: sellerfinder
-* version: 0.0.6
+* version: 0.0.7
 * repository: git@github.com:reactedge/widget-sellerfinder.git
 * tag: unknown
-* commit: 5fb2ca04e4121fc732f25cb0d864c802563b7c84
+* commit: 7b7638c16058212524dc9bb3e58426574e2a6681
 * dirty: true
 */
 import { Children as e, PureComponent as t, cloneElement as n, createContext as r, createRef as i, isValidElement as a, memo as o, useContext as s, useEffect as c, useMemo as l, useRef as u, useState as d } from "react";
@@ -8325,8 +8325,12 @@ function Ef({ seller: e, unitLabel: t, onClose: n }) {
 // src/components/SellerListing/Map/SellerMarkers.tsx
 function Df({ sellers: e, config: t }) {
 	let [n, r] = d(null), i = e.find((e) => e.id === n), a = wf(t.data.mapTheme)?.markerOptions;
-	return /* @__PURE__ */ m(f, { children: [e.map((e) => /* @__PURE__ */ p(Ol, {
-		...a && { options: a },
+	return /* @__PURE__ */ m(f, { children: [e.map((e, t) => /* @__PURE__ */ p(Ol, {
+		options: {
+			...a,
+			optimized: !1,
+			title: e.name.trim() || `Seller ${t + 1}`
+		},
 		position: {
 			lat: e.lat,
 			lng: e.lng

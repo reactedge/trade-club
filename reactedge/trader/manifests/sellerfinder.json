@@ -26,6 +26,20 @@
           ]
         },
         {
+          "id": "wesley-hayman",
+          "name": "Wesley Hayman",
+          "category": "Plumbers",
+          "lat": 50.72,
+          "lng": -2.01,
+          "description": "Plumber based in Hamworthy, Poole",
+          "categories": [
+            "General plumbing",
+            "Leak repairs",
+            "Tap and toilet repairs",
+            "Bathroom installations"
+          ]
+        },
+        {
           "id": "demo-trader-01",
           "website": "https://example.com/#demo-trader-01",
           "name": "Demo Plumbing",
