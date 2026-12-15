@@ -29,13 +29,13 @@ function removeBookmark(id: string) {
 }
 
 export function useBookmarks() {
-  const stored = useSyncExternalStore(subscribeToBookmarks, readBookmarks, () => "");
-  const saved = useMemo(() => savedSellers(stored), [stored]);
+  const stored = useSyncExternalStore(subscribeToBookmarks, readBookmarks, () => null);
+  const saved = useMemo(() => savedSellers(stored ?? ""), [stored]);
 
   useEffect(() => connectBookmarks(
     saved.map(seller => seller.id),
     id => updateBookmark(id, "toggle"),
   ), [saved]);
 
-  return { saved, removeBookmark, temporary: saved.length > 0 && bookmarksAreTemporary() };
+  return { saved, bookmarksReady: stored !== null, removeBookmark, temporary: saved.length > 0 && bookmarksAreTemporary() };
 }

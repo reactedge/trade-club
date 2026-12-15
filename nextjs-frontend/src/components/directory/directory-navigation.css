@@ -38,6 +38,26 @@
   border-radius: 10px;
   padding: 10px 18px;
 }
+.tc-home > header nav button {
+  position: relative;
+}
+.tc-saved-count:empty {
+  display: none;
+}
+.tc-saved-count {
+  position: absolute;
+  top: -8px;
+  right: -8px;
+  min-width: 20px;
+  padding: 0 5px;
+  border-radius: 999px;
+  background: var(--tc-action);
+  color: white;
+  box-shadow: 0 0 0 2px white;
+  font-size: 12px;
+  line-height: 20px;
+  text-align: center;
+}
 .tc-home > header nav button:hover {
   border-color: var(--tc-accent);
   background: var(--tc-tint);

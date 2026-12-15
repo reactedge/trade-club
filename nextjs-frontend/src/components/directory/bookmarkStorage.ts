@@ -1,6 +1,7 @@
 import { createBrowserStorage } from "@/lib/browserStorage";
 
-const storage = createBrowserStorage("trader-club:saved", "");
+export const bookmarkKey = "trader-club:saved";
+const storage = createBrowserStorage(bookmarkKey, "");
 
 export const subscribeToBookmarks = storage.subscribe;
 export const bookmarksAreTemporary = storage.isTemporary;
