@@ -6,7 +6,7 @@ description: Use when adding or reviewing Trader Club sellers, changing catalogu
 # Preserve seller data integrity
 
 Trader Club temporarily uses the SellerFinder manifest as its catalogue.
-`nextjs-frontend/src/components/directory/listings.ts` exports the full list
+`nextjs-frontend/src/app/directory/data/listings.ts` exports the full list
 as `demoSellers`. The initial listing and saved traders depend on that list.
 
 Count the full catalogue from the repository root before and after seller changes.

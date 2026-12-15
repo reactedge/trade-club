@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useSyncExternalStore } from "react";
-import { bookmarkModel } from "./bookmarkModel";
-import { connectBookmarks } from "./directoryEvents";
+import { bookmarkModel } from "../data/bookmarkModel";
+import { connectBookmarks } from "../integrations/directoryEvents";
 
 export function useBookmarks() {
   const stored = useSyncExternalStore(

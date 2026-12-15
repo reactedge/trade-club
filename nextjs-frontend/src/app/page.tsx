@@ -1,12 +1,12 @@
-import DirectoryResults from "@/components/directory/DirectoryResults";
+import DirectoryResults from "@/app/directory/components/DirectoryResults";
 import { pageMetadata } from "@/lib/page-metadata";
 import { ReactEdgeWidget } from "@reactedge/nextjs-adapter/components";
-import DirectoryProvider from "@/components/directory/DirectoryProvider";
-import SiteHeader from "@/components/directory/SiteHeader";
-import Intro from "@/components/directory/Intro";
-import HowItWorks from "@/components/directory/HowItWorks";
-import SiteFooter from "@/components/directory/SiteFooter";
-import "./directory.css";
+import DirectoryProvider from "@/app/directory/context/DirectoryProvider";
+import SiteHeader from "@/app/directory/components/SiteHeader";
+import Intro from "@/app/directory/components/Intro";
+import HowItWorks from "@/app/directory/components/HowItWorks";
+import SiteFooter from "@/app/directory/components/SiteFooter";
+import "./directory/styles/directory.css";
 
 export const metadata = pageMetadata({
   path: "/",

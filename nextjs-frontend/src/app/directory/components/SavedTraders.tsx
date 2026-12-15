@@ -1,6 +1,6 @@
 import { BookmarkMinus } from "lucide-react";
-import { useDirectory } from "./DirectoryProvider";
-import type { demoSellers } from "./listings";
+import { useDirectory } from "../context/DirectoryProvider";
+import type { demoSellers } from "../data/listings";
 
 type CardProps = {
   seller: (typeof demoSellers)[number];

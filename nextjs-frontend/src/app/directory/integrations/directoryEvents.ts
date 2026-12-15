@@ -1,4 +1,4 @@
-import { demoSellers } from "./listings";
+import { demoSellers } from "../data/listings";
 
 export function connectBookmarks(sellerIds: string[], toggle: (id: string) => void) {
   function publishBookmarks() {

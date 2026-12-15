@@ -2,7 +2,7 @@
 
 import SavedTraders from "./SavedTraders";
 import type { ReactNode } from "react";
-import { useDirectory } from "./DirectoryProvider";
+import { useDirectory } from "../context/DirectoryProvider";
 
 export default function DirectoryResults({ children }: { children: ReactNode }) {
   const { savedOnly, temporary } = useDirectory();

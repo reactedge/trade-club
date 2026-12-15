@@ -2,8 +2,8 @@
 
 import Link from "next/link";
 import { Bookmark } from "lucide-react";
-import { bookmarkModel } from "./bookmarkModel";
-import { useDirectory } from "./DirectoryProvider";
+import { bookmarkModel } from "../data/bookmarkModel";
+import { useDirectory } from "../context/DirectoryProvider";
 
 function SavedButton() {
   const { saved, bookmarksReady, savedOnly, showSaved } = useDirectory();
