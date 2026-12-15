@@ -1,7 +1,7 @@
 import ContactForm from "./ContactForm";
 import { ArrowRight, MapPin } from "lucide-react";
 import Link from "next/link";
-import ContentCard from "./directory/ContentCard";
+import ContentCard from "@/app/directory/components/ContentCard";
 
 export default function Contact() {
   return (

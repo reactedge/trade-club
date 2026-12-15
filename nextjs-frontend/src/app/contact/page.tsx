@@ -1,6 +1,6 @@
 import { pageMetadata } from "@/lib/page-metadata";
 import Contact from "@/components/Contact";
-import InfoPage from "@/components/directory/InfoPage";
+import InfoPage from "@/app/directory/components/InfoPage";
 
 export const metadata = pageMetadata({
   path: "/contact",

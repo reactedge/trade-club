@@ -1,7 +1,7 @@
 import type { ReactNode } from "react";
 import SiteHeader from "./SiteHeader";
 import SiteFooter from "./SiteFooter";
-import "@/app/directory.css";
+import "../styles/directory.css";
 
 export default function InfoPage({ children }: { children: ReactNode }) {
   return (

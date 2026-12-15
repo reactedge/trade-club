@@ -1,5 +1,5 @@
 import { useEffect, useSyncExternalStore } from "react";
-import { connectSellerResults } from "./directoryEvents";
+import { connectSellerResults } from "../integrations/directoryEvents";
 
 function subscribeToView(refresh: () => void) {
   window.addEventListener("hashchange", refresh);

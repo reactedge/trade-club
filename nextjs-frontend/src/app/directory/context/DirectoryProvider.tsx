@@ -1,8 +1,8 @@
 "use client";
 
 import { createContext, useContext, type ReactNode } from "react";
-import { useBookmarks } from "./useBookmarks";
-import { useDirectoryView } from "./useDirectoryView";
+import { useBookmarks } from "../hooks/useBookmarks";
+import { useDirectoryView } from "../hooks/useDirectoryView";
 
 function useDirectoryState() {
   const bookmarks = useBookmarks();
