@@ -3,7 +3,8 @@ import { Geist, Geist_Mono } from "next/font/google";
 import { ReactEdgeProvider } from "@reactedge/nextjs-adapter/integrations";
 import "./globals.css";
 import { siteName } from "@/lib/page-metadata";
-import CookieConsent from "@/components/cookieconsent/CookieConsent";
+import { CookieConsent } from "@reactedge/cookie-consent";
+import "@reactedge/cookie-consent/styles.css";
 import { getSiteUrl } from "@/lib/site-config";
 
 const geistSans = Geist({
@@ -32,7 +33,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         <div className="flex-1">
           <ReactEdgeProvider>{children}</ReactEdgeProvider>
         </div>
-        <CookieConsent />
+        <CookieConsent gtmId="GTM-NVXLL2XD" />
       </body>
     </html>
   );
