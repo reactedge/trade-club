@@ -2,20 +2,8 @@
 
 import Link from "next/link";
 import { Bookmark } from "lucide-react";
-import { bookmarkKey } from "./bookmarkStorage";
-import { demoSellers } from "./listings";
+import { bookmarkModel } from "./bookmarkModel";
 import { useDirectory } from "./DirectoryProvider";
-
-// Run while the header HTML is parsed, before React reads the bookmark store.
-const sellerKeys = demoSellers.map(({ id, website }) => website ? [id, website] : [id]);
-const initialCountScript = `
-  try {
-    const saved = new Set((localStorage.getItem(${JSON.stringify(bookmarkKey)}) || "").split("|"));
-    const sellers = ${JSON.stringify(sellerKeys).replaceAll("<", "\\u003c")};
-    const count = sellers.filter(keys => keys.some(key => saved.has(key))).length;
-    if (count) document.currentScript.previousElementSibling.textContent = count;
-  } catch {}
-`;
 
 function SavedButton() {
   const { saved, bookmarksReady, savedOnly, showSaved } = useDirectory();
@@ -28,7 +16,7 @@ function SavedButton() {
       ) : (
         <>
           <span className="tc-saved-count" suppressHydrationWarning>{""}</span>
-          <script dangerouslySetInnerHTML={{ __html: initialCountScript }} />
+          <script dangerouslySetInnerHTML={{ __html: bookmarkModel.initialCountScript }} />
         </>
       )}
     </button>
