@@ -5,3 +5,7 @@ Use [reactedge-integration](.agents/skills/reactedge-integration/SKILL.md) for R
 ## Seller data
 
 Use [seller-data-integrity](.agents/skills/seller-data-integrity/SKILL.md) when working on the seller catalogue, identity, bookmark matching or storage model. Report the database migration requirement at 50 sellers. Only change the model with a clear specification.
+
+## Deployment
+
+Follow [deploy](.agents/skills/deploy/SKILL.md) when changing frontend dependencies and before tagging or dispatching a release.
