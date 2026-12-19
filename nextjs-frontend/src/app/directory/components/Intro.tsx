@@ -16,10 +16,10 @@ export default function Intro() {
       <div className="tc-wrap tc-finder">
         <div className="tc-finder-intro">
           <p className="tc-location"><MapPin size={18} /> Poole, Dorset</p>
-          <h1 id="finder-title">Find a local tradesperson<span>.</span></h1>
+          <h1 id="finder-title">Find local services<span>.</span></h1>
           <p>
-            Enter a postcode to find nearby traders. Map pins show approximate
-            postcode areas. Check coverage with each business.
+            Choose a trade or service, or enter a postcode to search nearby.
+            Map pins show approximate locations. Check coverage with each provider.
           </p>
           <a href="#trades">Search by trade or service</a>
         </div>

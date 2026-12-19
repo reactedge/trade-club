@@ -10,14 +10,15 @@ export default function Contact() {
         <p className="tc-location"><MapPin size={18} /> Poole, Dorset</p>
         <h1>Contact us<span>.</span></h1>
         <p>
-          Want to list your business or spotted an out-of-date phone number?
-          Send the Trader Club team a message.
+          To list your business, send us your name, postcode and the services
+          you offer. We welcome local tradespeople, professional service
+          providers and educators.
         </p>
         <p>
-          For a quote or a booking, visit the trader’s website and contact
-          them directly.
+          You can also report an outdated listing here. For quotes or bookings,
+          contact the provider directly.
         </p>
-        <Link href="/#trades">Browse trades <ArrowRight size={18} /></Link>
+        <Link href="/#trades">Browse services <ArrowRight size={18} /></Link>
       </div>
       <ContentCard>
         <ContactForm />

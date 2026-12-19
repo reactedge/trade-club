@@ -28,6 +28,10 @@ body:has(.tc-home) aside[aria-labelledby="cookie-consent-title"] {
 #trades .specialityFilter .categoryLabel {
   font: 750 1.25rem/1.2 var(--font-geist-sans), sans-serif;
 }
+#trades .specialityFilter button:first-child .categoryLabel:not(:has(small))::after {
+  content: "Show all trades and services";
+}
+#trades .specialityFilter .categoryLabel::after,
 #trades .specialityFilter .categoryLabel small {
   display: block;
   margin-top: 0.5rem;
@@ -35,6 +39,7 @@ body:has(.tc-home) aside[aria-labelledby="cookie-consent-title"] {
   font: 400 0.875rem/1.5 system-ui, sans-serif;
   text-wrap: pretty;
 }
+#trades .specialityFilter button[aria-pressed="true"] .categoryLabel::after,
 #trades .specialityFilter button[aria-pressed="true"] small {
   color: var(--tc-tint);
 }

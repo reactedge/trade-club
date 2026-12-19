@@ -40,6 +40,30 @@
           ]
         },
         {
+          "id": "david-carey-inspirecc",
+          "website": "https://inspirecc.com/",
+          "name": "David Carey – InspireCC",
+          "category": "Professional Services",
+          "lat": 50.774,
+          "lng": -2.017,
+          "description": "Career counsellor based in Corfe Mullen, Dorset.",
+          "categories": [
+            "Career counselling"
+          ]
+        },
+        {
+          "id": "french-tuition-hamworthy",
+          "website": "https://cafefrenchclub.co.uk/",
+          "name": "French Tuition in Hamworthy",
+          "category": "Education",
+          "lat": 50.721,
+          "lng": -2.011,
+          "description": "French tutor based in Hamworthy, Poole.",
+          "categories": [
+            "French tuition"
+          ]
+        },
+        {
           "id": "demo-trader-01",
           "website": "https://example.com/#demo-trader-01",
           "name": "Demo Plumbing",

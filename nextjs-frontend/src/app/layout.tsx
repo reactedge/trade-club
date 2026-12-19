@@ -20,7 +20,7 @@ const geistMono = Geist_Mono({
 export const metadata: Metadata = {
   metadataBase: new URL(getSiteUrl()),
   title: siteName,
-  description: "Trader Club is a directory of local tradespeople serving Poole, Dorset.",
+  description: "Trader Club is a directory of local tradespeople and service providers serving Poole, Dorset.",
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {

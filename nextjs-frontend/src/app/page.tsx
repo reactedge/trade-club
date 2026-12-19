@@ -1,3 +1,4 @@
+import FeaturedMembers from "@/app/directory/components/FeaturedMembers";
 import DirectoryResults from "@/app/directory/components/DirectoryResults";
 import { pageMetadata } from "@/lib/page-metadata";
 import { ReactEdgeWidget } from "@reactedge/nextjs-adapter/components";
@@ -10,9 +11,9 @@ import "./directory/styles/directory.css";
 
 export const metadata = pageMetadata({
   path: "/",
-  title: "Find local tradespeople in Poole, Dorset",
+  title: "Find local tradespeople and services in Poole, Dorset",
   description:
-    "Search by postcode or browse by trade to find plumbers, electricians and other tradespeople serving Poole. Save businesses and visit their websites for quotes.",
+    "Search by postcode or browse by trade or service to find local providers in Poole. Save listings and visit providers’ websites for quotes or bookings.",
 });
 
 export default function Home() {
@@ -24,6 +25,7 @@ export default function Home() {
         <main>
           <Intro />
           <div className="tc-wrap">
+            <FeaturedMembers />
             <DirectoryResults>
               <ReactEdgeWidget widgetInstance="sellerlisting" />
             </DirectoryResults>

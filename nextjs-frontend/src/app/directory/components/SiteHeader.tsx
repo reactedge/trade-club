@@ -30,7 +30,7 @@ export default function SiteHeader({ directory = false }: { directory?: boolean 
         Trader<span>Club</span>
       </Link>
       <nav>
-        {directory ? <a href="#trades">Browse trades</a> : <Link href="/#trades">Browse trades</Link>}
+        {directory ? <a href="#trades">Browse services</a> : <Link href="/#trades">Browse services</Link>}
         <Link href="/#guide">How it works</Link>
         {directory ? <SavedButton /> : <Link className="tc-back" href="/">Directory</Link>}
       </nav>
