@@ -167,11 +167,11 @@ importers:
   .:
     dependencies:
       '@next/third-parties':
-        specifier: ^16.4.6
-        version: 16.4.6(next@16.4.6(@babel/core@7.29.16(supports-color@7.2.0))(@types/node@20.19.43)(react-dom@19.3.0(react@19.3.0))(react@19.3.0))(react@19.3.0)
+        specifier: ^16.5.2
+        version: 16.5.3(next@16.4.6(@babel/core@7.29.16(supports-color@7.2.0))(@types/node@20.19.43)(react-dom@19.3.0(react@19.3.0))(react@19.3.0))(react@19.3.0)
       '@reactedge/cookie-consent':
-        specifier: ^1.1.0
-        version: 1.1.0(@next/third-parties@16.4.6(next@16.4.6(@babel/core@7.29.16(supports-color@7.2.0))(@types/node@20.19.43)(react-dom@19.3.0(react@19.3.0))(react@19.3.0))(react@19.3.0))(react@19.3.0)
+        specifier: ^1.2.0
+        version: 1.2.0(@next/third-parties@16.5.3(next@16.4.6(@babel/core@7.29.16(supports-color@7.2.0))(@types/node@20.19.43)(react-dom@19.3.0(react@19.3.0))(react@19.3.0))(react@19.3.0))(react@19.3.0)
       '@reactedge/nextjs-adapter':
         specifier: 0.6.0
         version: 0.6.0(next@16.4.6(@babel/core@7.29.16(supports-color@7.2.0))(@types/node@20.19.43)(react-dom@19.3.0(react@19.3.0))(react@19.3.0))(react@19.3.0)
@@ -699,8 +699,8 @@ packages:
     cpu: [x64]
     os: [win32]
 
-  '@next/third-parties@16.4.6':
-    resolution: {integrity: sha512-Pp2FLFGkiy6FwLcuVTK1U/TNoZuC/+MK31wcp+MAM4dwjoGKufF3RxvgtnTlkBI14Oq1HSyeBqEw0KVoSsZlmg==}
+  '@next/third-parties@16.5.3':
+    resolution: {integrity: sha512-GeTvc33CiYar2VOgrwI90nYYIXvJUbv0PGwLP2FThDqQ9lFX6GB1b64XrSjpYEp/1w9YSfGtJrGn7dHNsQn7MA==}
     peerDependencies:
       next: ^13.0.0 || ^14.0.0 || ^15.0.0 || ^16.0.0
       react: ^18.2.0 || 19.0.0-rc-de68d2f4-20241204 || ^19.0.0
@@ -1411,8 +1411,8 @@ packages:
   '@radix-ui/rect@1.1.3':
     resolution: {integrity: sha512-JtyZR+mqgBibTo8xea3B6ZRmzZiM/YeVBtUkas6zMuXjAlfIFIW2FgqeM9eLyvEaYX66vr6DJMK+4U6LV0KhNw==}
 
-  '@reactedge/cookie-consent@1.1.0':
-    resolution: {integrity: sha512-FXNBuPOVBwZXOxOq4DUR59ACmXF6HsFnFFdWF8tbnSzsCaY1x/P5YuZ8jyylr+tB1zse6Vv/jlcS+eCBT+u26A==}
+  '@reactedge/cookie-consent@1.2.0':
+    resolution: {integrity: sha512-SGpgspa8hWXT35uwaP/jf1caxWo9BLoVNxhcPbB3bSgw2MOpC1nlsdrp7e2qfgn667MI8Cag1Emwq9fm4Xpxeg==}
     peerDependencies:
       '@next/third-parties': ^16.4.6
       react: ^19.0.0
@@ -4059,7 +4059,7 @@ snapshots:
   '@next/swc-win32-x64-msvc@16.4.6':
     optional: true
 
-  '@next/third-parties@16.4.6(next@16.4.6(@babel/core@7.29.16(supports-color@7.2.0))(@types/node@20.19.43)(react-dom@19.3.0(react@19.3.0))(react@19.3.0))(react@19.3.0)':
+  '@next/third-parties@16.5.3(next@16.4.6(@babel/core@7.29.16(supports-color@7.2.0))(@types/node@20.19.43)(react-dom@19.3.0(react@19.3.0))(react@19.3.0))(react@19.3.0)':
     dependencies:
       next: 16.4.6(@babel/core@7.29.16(supports-color@7.2.0))(@types/node@20.19.43)(react-dom@19.3.0(react@19.3.0))(react@19.3.0)
       react: 19.3.0
@@ -4831,9 +4831,9 @@ snapshots:
 
   '@radix-ui/rect@1.1.3': {}
 
-  '@reactedge/cookie-consent@1.1.0(@next/third-parties@16.4.6(next@16.4.6(@babel/core@7.29.16(supports-color@7.2.0))(@types/node@20.19.43)(react-dom@19.3.0(react@19.3.0))(react@19.3.0))(react@19.3.0))(react@19.3.0)':
+  '@reactedge/cookie-consent@1.2.0(@next/third-parties@16.5.3(next@16.4.6(@babel/core@7.29.16(supports-color@7.2.0))(@types/node@20.19.43)(react-dom@19.3.0(react@19.3.0))(react@19.3.0))(react@19.3.0))(react@19.3.0)':
     dependencies:
-      '@next/third-parties': 16.4.6(next@16.4.6(@babel/core@7.29.16(supports-color@7.2.0))(@types/node@20.19.43)(react-dom@19.3.0(react@19.3.0))(react@19.3.0))(react@19.3.0)
+      '@next/third-parties': 16.5.3(next@16.4.6(@babel/core@7.29.16(supports-color@7.2.0))(@types/node@20.19.43)(react-dom@19.3.0(react@19.3.0))(react@19.3.0))(react@19.3.0)
       react: 19.3.0
 
   '@reactedge/nextjs-adapter@0.6.0(next@16.4.6(@babel/core@7.29.16(supports-color@7.2.0))(@types/node@20.19.43)(react-dom@19.3.0(react@19.3.0))(react@19.3.0))(react@19.3.0)':
