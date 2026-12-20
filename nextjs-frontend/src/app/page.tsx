@@ -1,7 +1,7 @@
 import FeaturedMembers from "@/app/directory/components/FeaturedMembers";
 import DirectoryResults from "@/app/directory/components/DirectoryResults";
 import { pageMetadata } from "@/lib/page-metadata";
-import { ReactEdgeWidget } from "@reactedge/nextjs-adapter/components";
+import SellerListing from "@/app/reactedge/widgets/SellerListing";
 import DirectoryProvider from "@/app/directory/context/DirectoryProvider";
 import SiteHeader from "@/app/directory/components/SiteHeader";
 import Intro from "@/app/directory/components/Intro";
@@ -27,7 +27,7 @@ export default function Home() {
           <div className="tc-wrap">
             <FeaturedMembers />
             <DirectoryResults>
-              <ReactEdgeWidget widgetInstance="sellerlisting" />
+              <SellerListing />
             </DirectoryResults>
             <HowItWorks />
           </div>

@@ -1,4 +1,4 @@
-import ContactForm from "./ContactForm";
+import ContactForm from "@/app/reactedge/widgets/ContactForm";
 import { ArrowRight, MapPin } from "lucide-react";
 import Link from "next/link";
 import ContentCard from "@/app/directory/components/ContentCard";

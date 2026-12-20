@@ -2,5 +2,6 @@ allowBuilds:
   sharp: false
   unrs-resolver: false
 minimumReleaseAgeExclude:
-  - '@reactedge/nextjs-adapter@0.6.0'
-  - '@reactedge/cookie-consent@1.1.0'
+  - '@reactedge/contactus@1.0.0'
+  - '@reactedge/sellerfinder@1.0.1'
+  - '@reactedge/sellerlisting@1.0.0'
