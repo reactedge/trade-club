@@ -1,5 +1,5 @@
 import { Hammer, House, MapPin, PaintRoller, Trees, Wrench, Zap } from "lucide-react";
-import manifest from "../../../../../reactedge/trader/manifests/sellerfinder.json";
+import contract from "@/app/reactedge/contracts/sellerfinder.json";
 
 const icons: Record<string, typeof Wrench> = {
   Plumbers: Wrench,
@@ -15,7 +15,7 @@ const keywords: Record<string, string> = {
   Landscapers: "landscaping gardener",
 };
 
-export const demoSellers = manifest.contract.data.sellers;
+export const demoSellers = contract.data.sellers;
 
 export const listings = demoSellers.map((seller) => ({
   trade: seller.category,
