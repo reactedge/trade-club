@@ -2,11 +2,10 @@
 
 import Link from "next/link";
 import { Bookmark } from "lucide-react";
-import { bookmarkModel } from "../data/bookmarkModel";
 import { useDirectory } from "../context/DirectoryProvider";
 
 function SavedButton() {
-  const { saved, bookmarksReady, savedOnly, showSaved } = useDirectory();
+  const { bookmarkModel, saved, bookmarksReady, savedOnly, showSaved } = useDirectory();
 
   return (
     <button aria-pressed={savedOnly} onClick={() => showSaved(!savedOnly)}>
