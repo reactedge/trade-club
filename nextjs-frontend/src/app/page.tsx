@@ -1,3 +1,5 @@
+import { connection } from "next/server";
+import { readMembers } from "./directory/data/readMembers";
 import FeaturedMembers from "@/app/directory/components/FeaturedMembers";
 import DirectoryResults from "@/app/directory/components/DirectoryResults";
 import { pageMetadata } from "@/lib/page-metadata";
@@ -16,11 +18,13 @@ export const metadata = pageMetadata({
     "Search by postcode or browse by trade or service to find local providers in Poole. Save listings and visit providers’ websites for quotes or bookings.",
 });
 
-export default function Home() {
+export default async function Home() {
+  await connection();
+  const members = await readMembers();
   return (
     <div className="tc-home" id="top">
       <link rel="icon" sizes="any" type="image/svg+xml" href="/trader.svg" />
-      <DirectoryProvider>
+      <DirectoryProvider members={members}>
         <SiteHeader directory />
         <main>
           <Intro />

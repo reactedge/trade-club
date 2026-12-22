@@ -2,13 +2,10 @@
 
 import { ArrowUpRight, Bookmark } from "lucide-react";
 import { useDirectory } from "../context/DirectoryProvider";
-import { bookmarkModel } from "../data/bookmarkModel";
-import { demoSellers } from "../data/listings";
-
-const members = demoSellers.filter(seller => !seller.id.startsWith("demo-trader-"));
 
 export default function FeaturedMembers() {
-  const { saved, savedOnly } = useDirectory();
+  const { bookmarkModel, members: sellers, saved, savedOnly } = useDirectory();
+  const members = sellers.filter(seller => !seller.id.startsWith("demo-trader-"));
   if (savedOnly || !members.length) return null;
 
   return (

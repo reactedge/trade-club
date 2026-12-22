@@ -1,3 +1,4 @@
+import type { Member } from "../data/readMembers";
 import { useEffect, useSyncExternalStore } from "react";
 import { connectSellerResults } from "../integrations/directoryEvents";
 
@@ -17,12 +18,12 @@ function showSaved(only: boolean) {
   trades?.scrollIntoView();
 }
 
-export function useDirectoryView() {
+export function useDirectoryView(members: Member[]) {
   const savedOnly = useSyncExternalStore(subscribeToView, isSavedView, () => false);
 
-  useEffect(() => connectSellerResults(() => {
+  useEffect(() => connectSellerResults(members, () => {
     if (isSavedView()) window.location.hash = "trades";
-  }), []);
+  }), [members]);
 
   return { savedOnly, showSaved };
 }
