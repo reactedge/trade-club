@@ -56,6 +56,20 @@
         ]
       },
       {
+        "id": "trader-john-ream",
+        "name": "DReam Creations",
+        "category": "Bespoke Woodworking",
+        "lat": 50.715,
+        "lng": -1.987,
+        "description": "John Ream offers bespoke woodworking and handcrafted gifts in Poole, using natural and recycled materials wherever possible. Get in touch to discuss a personalised creation or commission.",
+        "website": "https://www.facebook.com/dreamcreationshandmade",
+        "categories": [
+          "Woodworking",
+          "Handmade Gifts",
+          "Bespoke Commissions"
+        ]
+      },
+      {
         "id": "demo-trader-01",
         "website": "https://example.com/#demo-trader-01",
         "name": "Demo Plumbing",
