@@ -6,8 +6,9 @@ Keep the widget settings in `nextjs-frontend/src/app/reactedge/contracts/`.
 Seller records come from the shared Members API.
 
 Set `MEMBER_API_ORIGIN` on the Next.js server (default `http://127.0.0.1:8100`).
-The homepage and the finder's same-origin GET `/api/members` read
-`/members?directory=tradehome` without forwarding browser parameters.
+Set `MEMBER_API_DIRECTORY` on the same server to select the catalogue (default `tradehome`).
+The homepage and the finder's same-origin GET `/api/members` use this value
+for the `directory` query parameter on `/members`. Browser parameters are ignored.
 The server validates the catalogue and caches successful reads for one hour
 per process. The service can cache for another five minutes. Failed reads
 allow an immediate retry. An empty array indicates an empty directory.

@@ -18,7 +18,8 @@ const catalogue = z.array(trader).refine(rows => new Set(rows.map(row => row.id)
 
 async function fetchTraders() {
   const origin = process.env.MEMBER_API_ORIGIN || "http://127.0.0.1:8100";
-  const url = new URL("/members?directory=tradehome", origin);
+  const url = new URL("/members", origin);
+  url.searchParams.set("directory", process.env.MEMBER_API_DIRECTORY?.trim() || "tradehome");
   const response = await fetch(url, { cache: "no-store", signal: AbortSignal.timeout(5000) });
   if (!response.ok) throw new Error(`Directory returned HTTP ${response.status}`);
   return catalogue.parse(await response.json());
