@@ -77,6 +77,7 @@ test("homepage HTML and finder endpoint share the server-configured catalogue", 
   assert.equal(contract("sellerfinder").data.sellers, undefined);
   assert.equal(html.match(/class="reactedge-sellerlisting"/g)?.length, 1);
   assert.equal(html.match(/class="sellerCard\b/g)?.length, sellers.length);
+  assert.match(html, /aria-label="Saved traders \(0\)"/);
   const [featured, listing] = html.split('id="trades"');
   assert.ok(featured.includes(escapeText(sellers[0].name)));
   assert.ok(!featured.includes(sellers[1].name));
@@ -89,6 +90,7 @@ test("homepage HTML and finder endpoint share the server-configured catalogue", 
 
 test("the built contact page includes one form before JavaScript runs", () => {
   const contact = page("contact");
+  assert.match(contact, /href="\/#saved">Saved<\/a>/);
   assert.equal(contact.match(/data-contact-form=/g)?.length, 1);
   assert.match(contact, /<textarea\b/);
 });

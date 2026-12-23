@@ -22,13 +22,11 @@ export function useBookmarks(traders: Trader[] | null) {
   }, [traders, byId]);
 
   const ids = useMemo(() => resolve(keys), [resolve, keys]);
-  const toggleBookmark = useCallback((id: string) => {
+  useEffect(() => connectBookmarks(ids, id => {
     if (byId.has(id)) bookmarkModel.update(id, "toggle", resolve);
-  }, [byId, resolve]);
-  useEffect(() => connectBookmarks(ids, toggleBookmark), [ids, toggleBookmark]);
+  }), [byId, ids, resolve]);
 
   return {
-    toggleBookmark,
     saved: ids.map(id => byId.get(id)!),
     savedCount: traders ? ids.length : keys.size,
     bookmarksReady: stored !== null,

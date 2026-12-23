@@ -17,7 +17,7 @@ export default function DirectoryResults({ children }: { children: ReactNode }) 
 
   return (
     <div id="trades" tabIndex={-1}>
-      <div id="saved">
+      <div id="saved" tabIndex={-1}>
         {temporary && (
           <p role="status">Browser storage is unavailable. Bookmarks will only last until you reload.</p>
         )}

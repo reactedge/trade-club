@@ -1,19 +1,5 @@
-"use client";
-
 import Link from "next/link";
-import { Bookmark } from "lucide-react";
-import { useDirectory } from "../context/DirectoryProvider";
-
-function SavedButton() {
-  const { savedCount, savedOnly, showSaved } = useDirectory();
-
-  return (
-    <button aria-pressed={savedOnly} onClick={() => showSaved(!savedOnly)}>
-      <Bookmark size={18} /> Saved
-      {savedCount > 0 && <span className="tc-saved-count">{savedCount}</span>}
-    </button>
-  );
-}
+import SavedButton from "./SiteHeader/SavedButton";
 
 export default function SiteHeader({ directory = false }: { directory?: boolean }) {
   return (
@@ -21,10 +7,10 @@ export default function SiteHeader({ directory = false }: { directory?: boolean 
       <Link href={directory ? "#top" : "/"} className="tc-brand">
         Trader<span>Club</span>
       </Link>
-      <nav>
+      <nav aria-label="Main">
         {directory ? <a href="#trades">Browse services</a> : <Link href="/#trades">Browse services</Link>}
         <Link href="/#guide">How it works</Link>
-        {directory ? <SavedButton /> : <Link className="tc-back" href="/">Directory</Link>}
+        {directory ? <SavedButton /> : <Link className="tc-back" href="/#saved">Saved</Link>}
       </nav>
     </header>
   );

@@ -12,10 +12,11 @@ function isSavedView() {
 }
 
 function showSaved(only: boolean) {
-  window.location.hash = only ? "saved" : "trades";
-  const trades = document.getElementById("trades");
-  trades?.focus({ preventScroll: true });
-  trades?.scrollIntoView();
+  const target = only ? "saved" : "trades";
+  window.location.hash = target;
+  const results = document.getElementById(target);
+  results?.focus({ preventScroll: true });
+  results?.scrollIntoView();
 }
 
 export function useDirectoryView(traders: Trader[]) {

@@ -1,5 +1,10 @@
 import type { Trader } from "../data/listings";
 
+// Featured cards use the same event as SellerListing.
+export function toggleBookmark(sellerId: string) {
+  window.dispatchEvent(new CustomEvent("reactedge:bookmark-seller", { detail: { sellerId } }));
+}
+
 export function connectBookmarks(sellerIds: string[], toggle: (id: string) => void) {
   function publishBookmarks() {
     window.dispatchEvent(new CustomEvent("reactedge:bookmarks", {

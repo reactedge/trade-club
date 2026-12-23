@@ -1,10 +1,11 @@
 "use client";
 
 import { ArrowUpRight, Bookmark } from "lucide-react";
+import { toggleBookmark } from "../integrations/directoryEvents";
 import { useDirectory } from "../context/DirectoryProvider";
 
 export default function FeaturedMembers() {
-  const { traders, saved, savedOnly, toggleBookmark } = useDirectory();
+  const { traders, saved, savedOnly } = useDirectory();
   const members = traders?.filter(seller => !seller.id.startsWith("demo-trader-"));
   if (savedOnly || !members?.length) return null;
 
