@@ -1,13 +1,13 @@
 # ReactEdge widgets
 
-SellerFinder 2.0.0 uses the same package as Artist Club, built from
-ReactEdge commit `5c5e6a6` and installed by pnpm from `nextjs-frontend/vendor/`.
+SellerFinder uses `@reactedge/sellerfinder` 2.0.0 from the npm registry.
 Keep the widget settings in `nextjs-frontend/src/app/reactedge/contracts/`.
-Seller records come from the shared Members API.
+The finder and listing share the homepage’s validated Members API data.
+The finder wrapper supplies these records as `data.sellers` at render time.
 
 Set `MEMBER_API_ORIGIN` on the Next.js server (default `http://127.0.0.1:8100`).
 Set `MEMBER_API_DIRECTORY` on the same server to select the catalogue (default `tradehome`).
-The homepage and the finder's same-origin GET `/api/members` use this value
+The homepage and the same-origin GET `/api/members` use this value
 for the `directory` query parameter on `/members`. Browser parameters are ignored.
 The server validates the catalogue and caches successful reads for one hour
 per process. The service can cache for another five minutes. Failed reads
