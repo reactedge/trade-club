@@ -1,9 +1,9 @@
 import { BookmarkMinus } from "lucide-react";
 import { useDirectory } from "../context/DirectoryProvider";
-import type { demoSellers } from "../data/listings";
+import type { Trader } from "../data/listings";
 
 type CardProps = {
-  seller: (typeof demoSellers)[number];
+  seller: Trader;
   onRemove: (id: string) => void;
 };
 

@@ -3,5 +3,4 @@ allowBuilds:
   unrs-resolver: false
 minimumReleaseAgeExclude:
   - '@reactedge/contactus@1.0.0'
-  - '@reactedge/sellerfinder@1.0.1'
   - '@reactedge/sellerlisting@1.0.0'

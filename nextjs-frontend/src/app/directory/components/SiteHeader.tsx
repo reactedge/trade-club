@@ -2,23 +2,15 @@
 
 import Link from "next/link";
 import { Bookmark } from "lucide-react";
-import { bookmarkModel } from "../data/bookmarkModel";
 import { useDirectory } from "../context/DirectoryProvider";
 
 function SavedButton() {
-  const { saved, bookmarksReady, savedOnly, showSaved } = useDirectory();
+  const { savedCount, savedOnly, showSaved } = useDirectory();
 
   return (
     <button aria-pressed={savedOnly} onClick={() => showSaved(!savedOnly)}>
       <Bookmark size={18} /> Saved
-      {bookmarksReady ? (
-        saved.length > 0 && <span className="tc-saved-count">{saved.length}</span>
-      ) : (
-        <>
-          <span className="tc-saved-count" suppressHydrationWarning>{""}</span>
-          <script dangerouslySetInnerHTML={{ __html: bookmarkModel.initialCountScript }} />
-        </>
-      )}
+      {savedCount > 0 && <span className="tc-saved-count">{savedCount}</span>}
     </button>
   );
 }

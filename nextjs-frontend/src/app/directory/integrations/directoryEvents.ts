@@ -1,4 +1,4 @@
-import { demoSellers } from "../data/listings";
+import type { Trader } from "../data/listings";
 
 export function connectBookmarks(sellerIds: string[], toggle: (id: string) => void) {
   function publishBookmarks() {
@@ -22,9 +22,9 @@ export function connectBookmarks(sellerIds: string[], toggle: (id: string) => vo
   };
 }
 
-export function connectSellerResults(onSearch: () => void) {
+export function connectSellerResults(sellers: Trader[], onSearch: () => void) {
   // Seed the listing until the finder has a search result to replay.
-  const initialResults = { sellers: demoSellers };
+  const initialResults = { sellers };
   function publishInitialResults() {
     window.dispatchEvent(new CustomEvent("reactedge:seller-results", {
       detail: initialResults,

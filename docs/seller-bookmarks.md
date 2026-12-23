@@ -17,7 +17,7 @@ supports the following window events.
 | `reactedge:bookmark-seller` | Widget when a visitor toggles Save | `{ sellerId: string }` |
 
 An empty array enables the controls when there are no bookmarks. The provider
-looks up IDs in the full SellerFinder catalogue so names and websites stay
+looks up IDs in the full TradeHome catalogue so names and websites stay
 current and filtering never hides a trader from Saved. Unknown IDs are ignored.
 
 Opening `/#saved` reads this browser’s bookmarks. The link contains no seller

@@ -2,14 +2,11 @@
 
 import { ArrowUpRight, Bookmark } from "lucide-react";
 import { useDirectory } from "../context/DirectoryProvider";
-import { bookmarkModel } from "../data/bookmarkModel";
-import { demoSellers } from "../data/listings";
-
-const members = demoSellers.filter(seller => !seller.id.startsWith("demo-trader-"));
 
 export default function FeaturedMembers() {
-  const { saved, savedOnly } = useDirectory();
-  if (savedOnly || !members.length) return null;
+  const { traders, saved, savedOnly, toggleBookmark } = useDirectory();
+  const members = traders?.filter(seller => !seller.id.startsWith("demo-trader-"));
+  if (savedOnly || !members?.length) return null;
 
   return (
     <section className="tc-featured" aria-labelledby="featured-title">
@@ -26,7 +23,7 @@ export default function FeaturedMembers() {
                 <button
                   aria-label={`Save ${seller.name}`}
                   aria-pressed={bookmarked}
-                  onClick={() => bookmarkModel.toggle(seller.id)}
+                  onClick={() => toggleBookmark(seller.id)}
                 >
                   <Bookmark size={18} fill={bookmarked ? "currentColor" : "none"} aria-hidden />
                   {bookmarked ? "Saved" : "Save"}

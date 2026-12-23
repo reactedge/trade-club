@@ -1,11 +1,20 @@
 "use client";
 
+import TraderPreview from "./TraderPreview";
 import SavedTraders from "./SavedTraders";
 import type { ReactNode } from "react";
 import { useDirectory } from "../context/DirectoryProvider";
 
 export default function DirectoryResults({ children }: { children: ReactNode }) {
-  const { savedOnly, temporary } = useDirectory();
+  const { traders, bookmarksReady, savedOnly, temporary } = useDirectory();
+  if (!traders) return (
+    <form id="trades" action="/" role="alert">
+      Trader directory unavailable. <button type="submit">Try again</button>
+    </form>
+  );
+  if (!traders.length) return <p id="trades" role="status">No traders are available.</p>;
+  if (!bookmarksReady) return <div id="trades"><TraderPreview traders={traders} /></div>;
+
   return (
     <div id="trades" tabIndex={-1}>
       <div id="saved">
