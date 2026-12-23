@@ -1,3 +1,4 @@
+import type { Trader } from "../data/listings";
 import { useEffect, useSyncExternalStore } from "react";
 import { connectSellerResults } from "../integrations/directoryEvents";
 
@@ -11,18 +12,19 @@ function isSavedView() {
 }
 
 function showSaved(only: boolean) {
-  window.location.hash = only ? "saved" : "trades";
-  const trades = document.getElementById("trades");
-  trades?.focus({ preventScroll: true });
-  trades?.scrollIntoView();
+  const target = only ? "saved" : "trades";
+  window.location.hash = target;
+  const results = document.getElementById(target);
+  results?.focus({ preventScroll: true });
+  results?.scrollIntoView();
 }
 
-export function useDirectoryView() {
+export function useDirectoryView(traders: Trader[]) {
   const savedOnly = useSyncExternalStore(subscribeToView, isSavedView, () => false);
 
-  useEffect(() => connectSellerResults(() => {
+  useEffect(() => connectSellerResults(traders, () => {
     if (isSavedView()) window.location.hash = "trades";
-  }), []);
+  }), [traders]);
 
   return { savedOnly, showSaved };
 }

@@ -3,19 +3,22 @@
 import { createContext, useContext, type ReactNode } from "react";
 import { useBookmarks } from "../hooks/useBookmarks";
 import { useDirectoryView } from "../hooks/useDirectoryView";
+import type { Trader } from "../data/listings";
 
-function useDirectoryState() {
-  const bookmarks = useBookmarks();
-  const view = useDirectoryView();
-  return { ...bookmarks, ...view };
+const empty: Trader[] = [];
+
+function useDirectoryState(traders: Trader[] | null) {
+  const bookmarks = useBookmarks(traders);
+  const view = useDirectoryView(traders ?? empty);
+  return { traders, ...bookmarks, ...view };
 }
 
 const DirectoryContext = createContext<ReturnType<typeof useDirectoryState> | null>(
   null,
 );
 
-export default function DirectoryProvider({ children }: { children: ReactNode }) {
-  const state = useDirectoryState();
+export default function DirectoryProvider({ traders, children }: { traders: Trader[] | null; children: ReactNode }) {
+  const state = useDirectoryState(traders);
   return (
     <DirectoryContext.Provider value={state}>
       {children}

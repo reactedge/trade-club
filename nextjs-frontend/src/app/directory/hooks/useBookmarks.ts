@@ -1,24 +1,36 @@
-import { useEffect, useMemo, useSyncExternalStore } from "react";
-import { bookmarkModel } from "../data/bookmarkModel";
+import { useCallback, useEffect, useMemo, useSyncExternalStore } from "react";
+import type { Trader } from "../data/listings";
+import { bookmarkKeys, bookmarkModel } from "../data/bookmarkModel";
 import { connectBookmarks } from "../integrations/directoryEvents";
 
-export function useBookmarks() {
+export function useBookmarks(traders: Trader[] | null) {
   const stored = useSyncExternalStore(
     bookmarkModel.subscribe,
     bookmarkModel.getSnapshot,
     bookmarkModel.getServerSnapshot,
   );
-  const saved = useMemo(() => bookmarkModel.savedSellers(stored), [stored]);
+  const keys = useMemo(() => bookmarkKeys(stored), [stored]);
+  const byId = useMemo(() => new Map(traders?.map(trader => [trader.id, trader])), [traders]);
 
-  useEffect(() => connectBookmarks(
-    saved.map(seller => seller.id),
-    bookmarkModel.toggle,
-  ), [saved]);
+  const resolve = useCallback((keys: Set<string>) => {
+    // Only legacy website bookmarks require a catalogue scan.
+    if ([...keys].some(key => /^https?:\/\//i.test(key))) {
+      return (traders ?? []).filter(({ id, website }) => keys.has(id) || (website && keys.has(website)))
+        .map(trader => trader.id);
+    }
+    return [...keys].filter(id => byId.has(id));
+  }, [traders, byId]);
+
+  const ids = useMemo(() => resolve(keys), [resolve, keys]);
+  useEffect(() => connectBookmarks(ids, id => {
+    if (byId.has(id)) bookmarkModel.update(id, "toggle", resolve);
+  }), [byId, ids, resolve]);
 
   return {
-    saved,
+    saved: ids.map(id => byId.get(id)!),
+    savedCount: traders ? ids.length : keys.size,
     bookmarksReady: stored !== null,
-    removeBookmark: bookmarkModel.remove,
-    temporary: saved.length > 0 && bookmarkModel.isTemporary(),
+    removeBookmark: (id: string) => bookmarkModel.update(id, "remove", resolve),
+    temporary: ids.length > 0 && bookmarkModel.isTemporary(),
   };
 }
