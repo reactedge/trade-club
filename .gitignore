@@ -1,5 +1,9 @@
 .idea/
 .vscode/
+!/nextjs-frontend/.vscode/
+/nextjs-frontend/.vscode/*
+!/nextjs-frontend/.vscode/settings.json
+!/nextjs-frontend/.vscode/extensions.json
 node_modules/
 .next/
 dist/

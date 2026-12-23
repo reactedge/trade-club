@@ -19,3 +19,7 @@ Use [nextjs-systems](.agents/skills/nextjs-systems/SKILL.md) for architecture,
 [gdpr](.agents/skills/GDPR/SKILL.md) for consent.
 Use [ci](.agents/skills/CI/SKILL.md) for workflow changes while preserving
 Trader Club deployment targets and the npm-based widget integration.
+
+## Project setup
+
+Use [project-setup](.agents/skills/project-setup/SKILL.md) when setting up TradeHome or checking VS Code formatting. Report any missing formatting files.
