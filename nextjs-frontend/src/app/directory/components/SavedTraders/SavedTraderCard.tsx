@@ -1,3 +1,4 @@
+import ListingActions from "../ListingActions";
 import { BookmarkMinus } from "lucide-react";
 import type { Trader } from "../../data/listings";
 
@@ -23,6 +24,7 @@ export default function SavedTraderCard({ trader, onRemove }: CardProps) {
           Visit {trader.name}
         </a>
       )}
+      <ListingActions trader={trader} />
     </article>
   );
 }

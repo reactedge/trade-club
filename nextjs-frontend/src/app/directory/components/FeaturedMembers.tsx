@@ -1,5 +1,6 @@
 "use client";
 
+import ListingActions from "./ListingActions";
 import { ArrowUpRight, Bookmark } from "lucide-react";
 import { toggleBookmark } from "../integrations/directoryEvents";
 import { useDirectory } from "../context/DirectoryProvider";
@@ -39,6 +40,7 @@ export default function FeaturedMembers() {
                   </a>
                 )}
               </div>
+              <ListingActions trader={seller} />
             </article>
           );
         })}

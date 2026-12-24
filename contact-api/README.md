@@ -38,6 +38,8 @@ The [status router](src/routes/status-router.ts) serves `GET /status` under the 
 
 Send `POST /send/message` with `Content-Type: application/json`. Uncompressed JSON bodies are limited to 32 KiB. The body contains `fields` with string values, a string `category`, the widget's `origin` hostname, and a fresh `turnstileToken`. The required fields are `name`, `email`, and `message`. The API validates the email, removes markup from the name and message, and limits the cleaned message to 2,000 UTF-8 bytes. The category can be empty or one used by the site widgets.
 
+For listing reports and claims, the site relay uses the `trader` query parameter to look up the listing and supplies `fields.traderId` and `fields.traderName` in the JSON body. The contact API requires both strings. Claims also require `fields.authorised` to be the string `"true"`.
+
 The API verifies the token server-side and checks the verified hostname against the submitted hostname and the configured allowlist. It sends with Brevo template `1`, the configured sender and recipient, and the validated email as Reply-To. HTTP 200 with `{"status":"ok"}` means Brevo accepted the email. [Cloudflare token validation](https://developers.cloudflare.com/turnstile/get-started/server-side-validation/) · [Brevo transactional email API](https://developers.brevo.com/reference/send-transac-email)
 
 | HTTP status | Meaning |
