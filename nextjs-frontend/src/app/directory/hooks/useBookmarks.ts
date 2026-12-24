@@ -15,20 +15,20 @@ export function useBookmarks(traders: Trader[] | null) {
   const resolve = useCallback((keys: Set<string>) => {
     // Only legacy website bookmarks require a catalogue scan.
     if ([...keys].some(key => /^https?:\/\//i.test(key))) {
-      return (traders ?? []).filter(({ id, website }) => keys.has(id) || (website && keys.has(website)))
+      return (traders ?? []).filter(({ id, website, verified }) => verified === true && (keys.has(id) || (website && keys.has(website))))
         .map(trader => trader.id);
     }
-    return [...keys].filter(id => byId.has(id));
+    return [...keys].filter(id => byId.get(id)?.verified === true);
   }, [traders, byId]);
 
   const ids = useMemo(() => resolve(keys), [resolve, keys]);
   useEffect(() => connectBookmarks(ids, id => {
-    if (byId.has(id)) bookmarkModel.update(id, "toggle", resolve);
+    if (byId.get(id)?.verified === true) bookmarkModel.update(id, "toggle", resolve);
   }), [byId, ids, resolve]);
 
   return {
     saved: ids.map(id => byId.get(id)!),
-    savedCount: traders ? ids.length : keys.size,
+    savedCount: ids.length,
     bookmarksReady: stored !== null,
     removeBookmark: (id: string) => bookmarkModel.update(id, "remove", resolve),
     temporary: ids.length > 0 && bookmarkModel.isTemporary(),

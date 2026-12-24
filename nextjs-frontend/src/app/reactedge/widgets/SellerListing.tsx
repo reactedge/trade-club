@@ -14,7 +14,7 @@ function cardKey(name: string, category: string, website?: string) {
 
 function useUnverifiedCards(traders: Trader[] | null) {
   const root = useRef<HTMLDivElement>(null);
-  const [targets, setTargets] = useState<HTMLElement[]>([]);
+  const [targets, setTargets] = useState<{ header: HTMLElement; label: string }[]>([]);
 
   useEffect(() => {
     const container = root.current;
@@ -30,16 +30,18 @@ function useUnverifiedCards(traders: Trader[] | null) {
     // SellerListing 1.0 renders card markup but exposes no verification field or card slot.
     function refresh(listing: HTMLDivElement) {
       const headers = listing.querySelectorAll<HTMLElement>(".sellerCard > header");
-      const next = Array.from(headers).filter(header => {
+      const next = Array.from(headers).flatMap(header => {
         const name = header.querySelector("h3")?.textContent?.trim();
         const category = header.querySelector(".sellerCategory")?.textContent?.trim();
-        if (!name || !category) return false;
+        if (!name || !category) return [];
         const website = header.parentElement?.querySelector<HTMLAnchorElement>("a[href]")?.href;
         const key = cardKey(name, category, website);
-        return unverified.has(key) && !verified.has(key);
+        if (verified.has(key) && !unverified.has(key)) return [];
+        const label = unverified.has(key) && !verified.has(key) ? "Unverified" : "Status unknown";
+        return [{ header, label }];
       });
       setTargets(previous =>
-        previous.length === next.length && previous.every((target, index) => target === next[index])
+        previous.length === next.length && previous.every(({ header, label }, index) => header === next[index].header && label === next[index].label)
           ? previous
           : next,
       );
@@ -70,7 +72,9 @@ export default function SellerListing() {
   return (
     <div ref={root}>
       <WidgetComponent contract={contract} />
-      {targets.map((target, index) => createPortal(<UnverifiedBadge />, target, String(index)))}
+      {targets.map(({ header, label }, index) =>
+        createPortal(<UnverifiedBadge className="sellerBookmark" label={label} />, header, String(index)),
+      )}
     </div>
   );
 }

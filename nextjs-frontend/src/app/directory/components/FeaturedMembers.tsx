@@ -20,17 +20,18 @@ export default function FeaturedMembers() {
             <article key={seller.id}>
               <strong>{seller.category}</strong>
               <h3>{seller.name}</h3>
-              <UnverifiedBadge verified={seller.verified} />
               <p>{seller.description}</p>
               <div className="tc-member-actions">
-                <button
-                  aria-label={`Save ${seller.name}`}
-                  aria-pressed={bookmarked}
-                  onClick={() => toggleBookmark(seller.id)}
-                >
-                  <Bookmark size={18} fill={bookmarked ? "currentColor" : "none"} aria-hidden />
-                  {bookmarked ? "Saved" : "Save"}
-                </button>
+                {seller.verified === true ? (
+                  <button
+                    aria-label={`Save ${seller.name}`}
+                    aria-pressed={bookmarked}
+                    onClick={() => toggleBookmark(seller.id)}
+                  >
+                    <Bookmark size={18} fill={bookmarked ? "currentColor" : "none"} aria-hidden />
+                    {bookmarked ? "Saved" : "Save"}
+                  </button>
+                ) : <UnverifiedBadge />}
                 {seller.website && /^https?:\/\//i.test(seller.website) && (
                   <a href={seller.website} target="_blank" rel="noopener noreferrer"
                     aria-label={`Website for ${seller.name}`}>

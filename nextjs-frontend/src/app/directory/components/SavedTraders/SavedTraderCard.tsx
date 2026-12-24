@@ -1,6 +1,5 @@
 import { BookmarkMinus } from "lucide-react";
 import type { Trader } from "../../data/listings";
-import UnverifiedBadge from "../UnverifiedBadge";
 
 type CardProps = {
   trader: Trader;
@@ -12,7 +11,6 @@ export default function SavedTraderCard({ trader, onRemove }: CardProps) {
     <article>
       <strong>{trader.category}</strong>
       <h3>{trader.name}</h3>
-      <UnverifiedBadge verified={trader.verified} />
       <p>{trader.description}</p>
       <button
         aria-label={`Remove ${trader.name} from saved traders`}

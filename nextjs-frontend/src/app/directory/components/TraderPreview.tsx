@@ -10,7 +10,7 @@ export default function TraderPreview({ traders }: { traders: Trader[] }) {
           <li className="sellerCard" key={trader.id}>
             <span className="sellerCategory">{trader.category}</span>
             <h3>{trader.name}</h3>
-            <UnverifiedBadge verified={trader.verified} />
+            {trader.verified !== true && <UnverifiedBadge className="sellerBookmark" />}
             <p>{trader.description}</p>
             {trader.website && <a href={trader.website}>Visit {trader.name}</a>}
           </li>
