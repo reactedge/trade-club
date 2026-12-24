@@ -4,9 +4,9 @@ import InfoPage from "@/app/directory/components/InfoPage";
 
 export const metadata = pageMetadata({
   path: "/contact",
-  title: "Contact us about a Poole business listing",
+  title: "Contact us about a business listing",
   description:
-    "Contact Trader Club to list your business in the Poole directory, correct a phone number or ask a question about a listing.",
+    "Contact Trader Club to list your business, update your contact details or ask a question about a listing.",
 });
 
 export default function ContactPage() {

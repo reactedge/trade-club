@@ -3,10 +3,10 @@
     "mapTheme": "tradesman",
     "showListing": false,
     "defaultCenter": {
-      "lat": 50.75,
-      "lng": -1.95
+      "lat": 52.3555,
+      "lng": -1.1743
     },
-    "zoom": 11,
+    "zoom": 6,
     "country": "gb"
   },
   "translations": {
