@@ -1,3 +1,4 @@
+import ListingActions from "./ListingActions";
 import type { Trader } from "../data/listings";
 import UnverifiedBadge from "./UnverifiedBadge";
 
@@ -13,6 +14,7 @@ export default function TraderPreview({ traders }: { traders: Trader[] }) {
             {trader.verified !== true && <UnverifiedBadge className="sellerBookmark" />}
             <p>{trader.description}</p>
             {trader.website && <a href={trader.website}>Visit {trader.name}</a>}
+            <ListingActions trader={trader} />
           </li>
         ))}
       </ul>

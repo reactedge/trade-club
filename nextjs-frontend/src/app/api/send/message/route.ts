@@ -1,3 +1,5 @@
+import { getTraders } from "@/app/directory/data/listings";
+
 const maxBodyBytes = 32 * 1024;
 
 function corsHeaders(request: Request) {
@@ -60,6 +62,30 @@ export async function POST(request: Request) {
     }
     if (!body) {
         return Response.json({ error: "Payload too large." }, { status: 413, headers });
+    }
+
+    // ContactUs posts only its configured form fields. Resolve the listing
+    // target here so the browser cannot supply a different business name.
+    const id = new URL(request.url).searchParams.get("trader");
+    if (id !== null) {
+        let payload;
+        try {
+            payload = JSON.parse(body.toString());
+        } catch {
+            return Response.json({ error: "Invalid listing enquiry." }, { status: 400, headers });
+        }
+        if (typeof payload?.category !== "string" || !/^(report|claim)-/.test(payload.category) ||
+            !payload.fields || typeof payload.fields !== "object" || Array.isArray(payload.fields)) {
+            return Response.json({ error: "Invalid listing enquiry." }, { status: 400, headers });
+        }
+        const traders = await getTraders().catch(() => null);
+        const trader = traders?.find(item => item.id === id);
+        if (!trader) {
+            return Response.json({ error: "Listing unavailable." }, { status: traders ? 404 : 503, headers });
+        }
+        payload.fields.traderId = trader.id;
+        payload.fields.traderName = trader.name;
+        body = Buffer.from(JSON.stringify(payload));
     }
 
     const endpoint = process.env.CONTACT_MESSAGE_SERVICE_URL;

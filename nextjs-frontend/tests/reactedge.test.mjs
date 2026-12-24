@@ -84,10 +84,57 @@ test("homepage HTML and finder endpoint share the server-configured catalogue", 
   for (const [index, seller] of sellers.entries()) {
     const card = cards[index].split("</li>")[0];
     assert.ok(card.includes(escapeText(seller.name)));
+    assert.ok(card.includes(`href="/report?trader=${seller.id}"`));
+    assert.ok(card.includes(`href="/claim?trader=${seller.id}"`));
     if (seller.verified === true) assert.doesNotMatch(card, /Unverified/);
     else assert.match(card, /<button class="sellerBookmark tc-unverified"[^>]*disabled[^>]*>Unverified<\/button>/);
   }
   for (const seller of sellers.slice(1)) assert.ok(!featured.includes(seller.name));
+
+  assert.match(featured, /href="\/report\?trader=demo-trader-a"/);
+  const report = await fetch(origin + "/report?trader=demo-trader-a");
+  const form = (await report.text()).replace(/<script\b[^>]*>[\s\S]*?<\/script>/gi, "");
+  assert.match(form, /Business name<input[^>]*readOnly=""[^>]*value="A &amp; B"/i);
+  assert.match(form, /data-contact-form/);
+  for (const reason of ["Incorrect business information", "Business no longer trading", "Request removal of this listing", "Other issue"]) {
+    assert.ok(form.includes(reason));
+  }
+  assert.doesNotMatch(form, /type="checkbox"|Business owner/);
+  const claim = await fetch(origin + "/claim?trader=demo-trader-a");
+  const claimForm = (await claim.text()).replace(/<script\b[^>]*>[\s\S]*?<\/script>/gi, "");
+  assert.match(claimForm, /Business name<input[^>]*value="A &amp; B"/);
+  assert.match(claimForm, /Business owner/);
+  assert.match(claimForm, /Authorised representative/);
+  assert.match(claimForm, /type="checkbox"[^>]*required/);
+  assert.match(claimForm, /<option[^>]*>I confirm that I am authorised to represent this business\.<\/option>/);
+  assert.match(claimForm, /I confirm that I am authorised to represent this business\.<\/label>/);
+  assert.doesNotMatch(claimForm, /Incorrect business information/);
+  const missing = await fetch(origin + "/report?trader=missing");
+  assert.doesNotMatch(await missing.text(), /data-contact-form/);
+
+  let submitted;
+  const inbox = createServer(async (request, response) => {
+    let body = "";
+    for await (const chunk of request) body += chunk;
+    submitted = JSON.parse(body);
+    response.end("{}");
+  });
+  const previousEndpoint = process.env.CONTACT_MESSAGE_SERVICE_URL;
+  process.env.CONTACT_MESSAGE_SERVICE_URL = await listen(inbox);
+  t.after(() => {
+    inbox.close();
+    if (previousEndpoint === undefined) delete process.env.CONTACT_MESSAGE_SERVICE_URL;
+    else process.env.CONTACT_MESSAGE_SERVICE_URL = previousEndpoint;
+  });
+  const submit = id => fetch(origin + "/api/send/message?trader=" + id, {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ category: "report-closed", fields: { traderName: "Wrong name", message: "Closed" } }),
+  });
+  assert.equal((await submit("missing")).status, 404);
+  assert.equal(submitted, undefined);
+  assert.equal((await submit(sellers[0].id)).status, 204);
+  assert.deepEqual(submitted.fields, { traderName: "A & B", traderId: sellers[0].id, message: "Closed" });
 
   rows = [];
   const cached = await fetch(origin + "/api/members");
@@ -112,6 +159,7 @@ test("the built contact page includes one form before JavaScript runs", () => {
   const contact = page("contact");
   assert.match(contact, /href="\/#saved">Saved<\/a>/);
   assert.equal(contact.match(/data-contact-form=/g)?.length, 1);
+  assert.doesNotMatch(contact, /name="traderName"/);
   assert.match(contact, /<textarea\b/);
   assert.doesNotMatch(contact, /Poole, Dorset|Poole business listing|Poole directory/);
 });
