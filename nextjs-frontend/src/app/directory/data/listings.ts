@@ -19,9 +19,9 @@ export type Trader = z.infer<typeof trader>;
 const catalogue = z.array(trader).refine(rows => new Set(rows.map(row => row.id)).size === rows.length);
 
 async function fetchTraders() {
-  const origin = process.env.MEMBER_API_ORIGIN || "http://127.0.0.1:8100";
-  const url = new URL("/members", origin);
-  url.searchParams.set("directory", process.env.MEMBER_API_DIRECTORY?.trim() || "tradehome");
+  // Read at server runtime so Next.js doesn't inline the build environment.
+  const { NEXT_PUBLIC_SELLERFINDER_URL } = process.env;
+  const url = NEXT_PUBLIC_SELLERFINDER_URL?.trim() || "http://127.0.0.1:8100/members?directory=tradehome";
   const response = await fetch(url, { cache: "no-store", signal: AbortSignal.timeout(5000) });
   if (!response.ok) throw new Error(`Directory returned HTTP ${response.status}`);
   return catalogue.parse(await response.json());

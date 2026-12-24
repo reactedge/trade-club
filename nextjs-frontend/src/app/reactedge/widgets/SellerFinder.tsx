@@ -3,15 +3,14 @@
 import { Widget } from "@reactedge/sellerfinder";
 import { WidgetComponent as Preview } from "@reactedge/sellerfinder/ssr";
 import contract from "../contracts/sellerfinder.json";
+import { mapRuntime } from "../runtime";
 import WidgetHost from "../WidgetHost";
 
 export default function SellerFinder({ styles }: { styles: string }) {
-  const apiKey = process.env.NEXT_PUBLIC_GOOGLE_API_KEY;
-  if (!apiKey) return <a href="#trades">Browse local traders</a>;
-  const runtime = { integrations: { googleMaps: { apiKey }, directoryApi: { url: "/api/members" } } };
+  if (!mapRuntime) return <a href="#trades">Browse local traders</a>;
 
   function mount(container: HTMLDivElement) {
-    Widget({ container, contract, runtime });
+    Widget({ container, contract, runtime: mapRuntime });
     const theme = document.createElement("style");
     theme.textContent = styles;
     container.shadowRoot?.append(theme);
