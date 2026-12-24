@@ -19,6 +19,7 @@ already set in the process environment take precedence.
 | --- | --- |
 | `PORT` | HTTP port, default `8001` |
 | `FRONTEND_URL` | Comma-separated browser origins for CORS, including scheme and any port |
+| `CONTACT_DIRECTORY_URL` | Trader catalogue for reports and claims. Defaults to `http://127.0.0.1:8100/members?directory=tradehome`. Use the same directory as the site. |
 | `CONTACT_ALLOWED_ORIGINS` | Comma-separated widget hostnames, default `cafefrenchclub.co.uk` |
 | `CLOUDFLARE_TURNSTILE_SECRET` | Required secret for the widget's site key |
 | `BREVO_API_KEY` | Required Brevo transactional email API key |
@@ -37,6 +38,8 @@ The [status router](src/routes/status-router.ts) serves `GET /status` under the 
 ## Submissions
 
 Send `POST /send/message` with `Content-Type: application/json`. Uncompressed JSON bodies are limited to 32 KiB. The body contains `fields` with string values, a string `category`, the widget's `origin` hostname, and a fresh `turnstileToken`. The required fields are `name`, `email`, and `message`. The API validates the email, removes markup from the name and message, and limits the cleaned message to 2,000 UTF-8 bytes. The category can be empty or one used by the site widgets.
+
+Listing reports and claims require a single `trader` query parameter containing the listing ID. Claims also require `fields.authorised` to be the string `"true"`. After verification the API looks up the business name in the catalogue and ignores any listing identity in the body. General enquiries skip this lookup.
 
 The API verifies the token server-side and checks the verified hostname against the submitted hostname and the configured allowlist. It sends with Brevo template `1`, the configured sender and recipient, and the validated email as Reply-To. HTTP 200 with `{"status":"ok"}` means Brevo accepted the email. [Cloudflare token validation](https://developers.cloudflare.com/turnstile/get-started/server-side-validation/) · [Brevo transactional email API](https://developers.brevo.com/reference/send-transac-email)
 

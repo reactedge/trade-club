@@ -116,7 +116,7 @@ test("homepage HTML and finder endpoint share the server-configured catalogue", 
   const inbox = createServer(async (request, response) => {
     let body = "";
     for await (const chunk of request) body += chunk;
-    submitted = JSON.parse(body);
+    submitted = { url: request.url, body };
     response.end("{}");
   });
   const previousEndpoint = process.env.CONTACT_MESSAGE_SERVICE_URL;
@@ -126,15 +126,15 @@ test("homepage HTML and finder endpoint share the server-configured catalogue", 
     if (previousEndpoint === undefined) delete process.env.CONTACT_MESSAGE_SERVICE_URL;
     else process.env.CONTACT_MESSAGE_SERVICE_URL = previousEndpoint;
   });
-  const submit = id => fetch(origin + "/api/send/message?trader=" + id, {
+  // The relay preserves the request body and lets the contact API validate the ID.
+  const body = JSON.stringify({ category: "report-closed", fields: { message: "Closed" } });
+  const result = await fetch(origin + "/api/send/message?trader=a%26b&unrelated=1", {
     method: "POST",
     headers: { "Content-Type": "application/json" },
-    body: JSON.stringify({ category: "report-closed", fields: { traderName: "Wrong name", message: "Closed" } }),
+    body,
   });
-  assert.equal((await submit("missing")).status, 404);
-  assert.equal(submitted, undefined);
-  assert.equal((await submit(sellers[0].id)).status, 204);
-  assert.deepEqual(submitted.fields, { traderName: "A & B", traderId: sellers[0].id, message: "Closed" });
+  assert.equal(result.status, 204);
+  assert.deepEqual(submitted, { url: "/?trader=a%26b", body });
 
   rows = [];
   const cached = await fetch(origin + "/api/members");

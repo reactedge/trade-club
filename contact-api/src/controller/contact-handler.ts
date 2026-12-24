@@ -7,7 +7,7 @@ export class ContactHandler {
 
     send = async (req: Request, res: Response): Promise<void> => {
         const observation = res.locals.contactObservation as ContactObservation;
-        await observation.process(() => this.submitContact(req.body, observation.record));
+        await observation.process(() => this.submitContact(req.body, observation.record, req.query.trader));
         if (!res.destroyed) res.json({ status: 'ok' });
     };
 }

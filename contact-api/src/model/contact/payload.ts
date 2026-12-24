@@ -47,7 +47,7 @@ export class ContactPayload {
         return new ContactPayload(origin.trim().toLowerCase(), category.trim(), fields, turnstileToken);
     }
 
-    readEnquiry(allowedOrigins: ReadonlySet<string>): Enquiry {
+    readEnquiry(allowedOrigins: ReadonlySet<string>, traderId?: unknown): Enquiry {
         this.validateOrigin(allowedOrigins);
         const {category, origin, fields} = this;
         if (!ContactPayload.isKnownCategory(category)) {
@@ -73,16 +73,16 @@ export class ContactPayload {
             throw new ContactError(400, 'missing-authorisation', 'Confirmation of authority is required');
         }
         if (reason || role) {
-            const traderId = this.cleanMessage(fields.traderId);
-            const traderName = this.cleanMessage(fields.traderName);
-            if (!traderId || !traderName || /[\n\t]/.test(traderId + traderName)) {
+            if (typeof traderId !== 'string' || !traderId.trim() || traderId !== traderId.trim() || /[|<>\p{Cc}]/u.test(traderId)) {
                 throw new ContactError(400, 'invalid-listing', 'Invalid listing');
             }
             const request = role
                 ? `Business claim: ${role}\nDeclaration: I confirm that I am authorised to represent this business.`
                 : `Issue: ${reason}`;
-            const details = `Listing: ${traderName} (ID: ${traderId})\n${request}`;
-            return {origin, category, name, email, message: `${details}\n\n${message}`};
+            return {origin, category, name, email, message: `${request}\n\n${message}`};
+        }
+        if (traderId !== undefined) {
+            throw new ContactError(400, 'invalid-category', 'Expected a report or claim category');
         }
         return {origin, category, name, email, message};
     }
