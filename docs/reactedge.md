@@ -22,11 +22,9 @@ on the next request. The service can cache for another five minutes. Failed read
 allow an immediate retry. An empty array indicates an empty directory.
 
 The homepage renders all traders before JavaScript runs. After hydration,
-SellerListing receives the initial results through browser events. Featured
-members use the original four IDs in `FeaturedMembers.tsx` when the entire
-catalogue omits `verified`. If any record supplies verification data, only
-members with boolean `verified: true` qualify, excluding IDs starting with
-`demo-trader-`. The section is hidden if no members qualify.
+SellerListing receives the initial results through browser events. Only members
+with a boolean `featured: true` in the directory API response appear in
+Featured members. The section is hidden if no members qualify.
 [Bookmarks](seller-bookmarks.md)
 resolve against the full directory even when search results are filtered.
 Append `?reactedge_mount=0` to inspect the finder and contact previews.

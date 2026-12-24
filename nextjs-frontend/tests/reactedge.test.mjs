@@ -30,11 +30,11 @@ async function listen(server) {
 
 test("homepage HTML and finder endpoint share the server-configured catalogue", async t => {
   const sellers = [
-    { id: "trader-a", name: "A & B", category: "Plumbers", lat: 50, lng: -2, verified: true },
-    { id: "demo-trader-b", name: "Studio B", category: "Decorators", lat: 51, lng: -1, verified: true },
-    { id: "trader-c", name: "Studio C", category: "Decorators", lat: 51, lng: -1, verified: false },
+    { id: "demo-trader-a", name: "A & B", category: "Plumbers", lat: 50, lng: -2, verified: false, featured: true },
+    { id: "trader-b", name: "Studio B", category: "Decorators", lat: 51, lng: -1, verified: true, featured: false },
+    { id: "trader-c", name: "Studio C", category: "Decorators", lat: 51, lng: -1, verified: true },
     { id: "trader-d", name: "Studio D", category: "Decorators", lat: 51, lng: -1 },
-    { id: "trader-e", name: "Studio E", category: "Decorators", lat: 51, lng: -1, verified: "true" },
+    { id: "trader-e", name: "Studio E", category: "Decorators", lat: 51, lng: -1, featured: "true" },
   ];
   let rows = [sellers[0], sellers[0]];
   let expectedDirectory = "tradehome";
@@ -101,8 +101,8 @@ test("homepage HTML and finder endpoint share the server-configured catalogue", 
   ];
   const refreshed = await fetch(origin);
   const [selection, directory] = (await refreshed.text()).split('id="trades"');
-  assert.match(selection, /Featured members/);
-  assert.match(selection, /Updated member name/);
+  assert.doesNotMatch(selection, /Featured members/);
+  assert.match(directory, /Updated member name/);
   assert.doesNotMatch(selection, /Studio D/);
   assert.match(directory, /Studio D/);
 });

@@ -11,6 +11,7 @@ const trader = z.object({
   lat: z.number().min(-90).max(90),
   lng: z.number().min(-180).max(180),
   rating: z.number().min(0).max(5).optional(),
+  featured: z.boolean().optional().catch(false),
   verified: z.boolean().optional().catch(false),
 });
 
