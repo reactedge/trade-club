@@ -116,7 +116,7 @@ test("homepage HTML and finder endpoint share the server-configured catalogue", 
   const inbox = createServer(async (request, response) => {
     let body = "";
     for await (const chunk of request) body += chunk;
-    submitted = { url: request.url, body };
+    submitted = JSON.parse(body);
     response.end("{}");
   });
   const previousEndpoint = process.env.CONTACT_MESSAGE_SERVICE_URL;
@@ -126,15 +126,31 @@ test("homepage HTML and finder endpoint share the server-configured catalogue", 
     if (previousEndpoint === undefined) delete process.env.CONTACT_MESSAGE_SERVICE_URL;
     else process.env.CONTACT_MESSAGE_SERVICE_URL = previousEndpoint;
   });
-  // The relay preserves the request body and lets the contact API validate the ID.
-  const body = JSON.stringify({ category: "report-closed", fields: { message: "Closed" } });
-  const result = await fetch(origin + "/api/send/message?trader=a%26b&unrelated=1", {
+  const contact = {
+    origin: "tradehome.club", turnstileToken: "test-token",
+    fields: { name: "Jane", email: "jane@example.com", message: "Please review" },
+  };
+  const submit = (id, payload) => fetch(origin + "/api/send/message?trader=" + encodeURIComponent(id), {
     method: "POST",
     headers: { "Content-Type": "application/json" },
-    body,
+    body: JSON.stringify(payload),
   });
-  assert.equal(result.status, 204);
-  assert.deepEqual(submitted, { url: "/?trader=a%26b", body });
+  const reportPayload = { ...contact, category: "report-closed" };
+  assert.equal((await submit("missing", reportPayload)).status, 404);
+  assert.equal((await submit(sellers[0].id, { ...reportPayload, fields: null })).status, 400);
+  assert.equal(submitted, undefined);
+
+  for (const [seller, payload] of [
+    [sellers[0], reportPayload],
+    [sellers[1], { ...contact, category: "claim-owner", fields: { ...contact.fields, authorised: "true" } }],
+  ]) {
+    const fields = { ...payload.fields, traderId: "wrong-id", traderName: "Wrong name" };
+    assert.equal((await submit(seller.id, { ...payload, fields })).status, 204);
+    assert.deepEqual(submitted, {
+      ...payload,
+      fields: { ...payload.fields, traderId: seller.id, traderName: seller.name },
+    });
+  }
 
   rows = [];
   const cached = await fetch(origin + "/api/members");

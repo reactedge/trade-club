@@ -9,7 +9,6 @@ import express, {type Application} from 'express';
 import {config} from '../src/config';
 import {ContactHandler} from '../src/controller/contact-handler';
 import {createContactSubmission, type SubmitContact} from '../src/model/contact/contact-submission';
-import {lookupTraderName} from '../src/model/contact/directory';
 import {createEnquirySender} from '../src/model/contact/mail';
 import {SubmissionAttempts} from '../src/model/contact/submission-attempts';
 import {TurnstileVerifier} from '../src/model/contact/turnstile';
@@ -247,33 +246,4 @@ test('HTTP-02 waits for Brevo acceptance and records the outcome after a client 
     } finally {
         events.emit('brevo-accepted');
     }
-});
-
-test('listing submissions use only the query ID and the verified directory name', async t => {
-    const messages: string[] = [];
-    let rows: unknown = [{id: 'a&b', name: 'A & B'}];
-    const submit = createContactSubmission(['tradehome.club'], {verify: async () => {}},
-        async enquiry => { messages.push(enquiry.message); }, {claim: () => true, hasToken: () => false},
-        id => lookupTraderName(id, async () => Response.json(rows)));
-    const {endpoint} = await startContactServer(t, express(), submit);
-    const post = (query: string, category = 'report-closed') => fetch(endpoint + query, {
-        method: 'POST',
-        headers: {'Content-Type': 'application/json'},
-        body: JSON.stringify({
-            category, origin: 'tradehome.club', turnstileToken: 'test',
-            fields: {name: 'Jane', email: 'jane@example.com', message: 'Closed', traderName: 'Wrong', traderId: 'other'},
-        }),
-    });
-    for (const query of ['', '?trader=', '?trader=a&trader=b']) {
-        assert.equal((await post(query)).status, 400);
-    }
-    assert.equal((await post('?trader=a', 'general')).status, 400);
-    assert.equal((await post('?trader=missing')).status, 404);
-    assert.equal((await post('?trader=a%26b')).status, 200);
-    rows = [{id: 'a', name: 'First'}, {id: 'a', name: 'Second'}];
-    assert.equal((await post('?trader=a')).status, 503);
-    rows = null;
-    assert.equal((await post('?trader=a')).status, 503);
-    assert.equal((await post('', 'general')).status, 200);
-    assert.deepEqual(messages, ['Listing: A & B (ID: a&b)\nIssue: Business no longer trading\n\nClosed', 'Closed']);
 });

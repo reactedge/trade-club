@@ -213,11 +213,6 @@ test('SUB-09 allows a fresh token for a repeated enquiry after the duplicate win
     assert.equal(requests, 2);
 });
 
-async function traderName(id: string) {
-    assert.equal(id, 'abc');
-    return 'A & B';
-}
-
 test('listing reports require a trader and send the issue and listing identity to the admin', async () => {
     const sent: string[] = [];
     const send = createEnquirySender({
@@ -229,7 +224,7 @@ test('listing reports require a trader and send the issue and listing identity t
         sent.push(params.message);
         return Response.json({messageId: 'test'}, {status: 201});
     });
-    const submit = createContactSubmission([origin], acceptTurnstile, send, allowAttempt, traderName);
+    const submit = createContactSubmission([origin], acceptTurnstile, send, allowAttempt);
     for (const [category, label] of [
         ['report-incorrect', 'Incorrect business information'],
         ['report-closed', 'Business no longer trading'],
@@ -237,25 +232,25 @@ test('listing reports require a trader and send the issue and listing identity t
         ['report-other', 'Other issue'],
     ]) {
         await assert.rejects(submit({...payload, category}), {code: 'invalid-listing'});
-        await submit({...payload, category, fields: {...payload.fields, traderId: 'other', traderName: 'Wrong name'}}, undefined, 'abc');
+        await submit({...payload, category, fields: {...payload.fields, traderId: 'abc', traderName: 'A & B'}});
         assert.equal(sent.pop(), `Listing: A & B (ID: abc)\nIssue: ${label}\n\nHello\nthere`);
     }
 });
 
 test('business claims require explicit authorisation and identify the claimant role', async () => {
     const sent: Enquiry[] = [];
-    const submit = createContactSubmission([origin], acceptTurnstile, async enquiry => { sent.push(enquiry); }, allowAttempt, traderName);
-    const fields = payload.fields;
+    const submit = createContactSubmission([origin], acceptTurnstile, async enquiry => { sent.push(enquiry); }, allowAttempt);
+    const fields = {...payload.fields, traderId: 'abc', traderName: 'A & B'};
     for (const [category, role] of [
         ['claim-owner', 'Business owner'],
         ['claim-representative', 'Authorised representative'],
         ['claim-authorised', 'Authority confirmed without a specified role'],
     ]) {
         for (const invalid of [fields, {...fields, authorised: 'false'}, {...fields, authorised: ''}]) {
-            await assert.rejects(submit({...payload, category, fields: invalid}, undefined, 'abc'), {code: 'missing-authorisation'});
+            await assert.rejects(submit({...payload, category, fields: invalid}), {code: 'missing-authorisation'});
         }
         assert.equal(sent.length, 0);
-        await submit({...payload, category, fields: {...fields, authorised: 'true'}}, undefined, 'abc');
+        await submit({...payload, category, fields: {...fields, authorised: 'true'}});
         assert.equal(sent.pop()?.message, `Listing: A & B (ID: abc)\nBusiness claim: ${role}\n` +
             'Declaration: I confirm that I am authorised to represent this business.\n\nHello\nthere');
     }

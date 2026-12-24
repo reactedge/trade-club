@@ -16,7 +16,6 @@ export type Config = {
     turnstile: { secret?: string };
     mail: MailOptions;
     submissionsDb: string;
-    directoryUrl: string;
     observability: { otelHost: string; serviceName: string };
 };
 
@@ -38,7 +37,6 @@ export const config: Config = {
         adminEmail: process.env.ADMIN_EMAIL ?? '',
         categoryRecipients: process.env.CONTACT_CATEGORY_RECIPIENTS ?? '{}',
     },
-    directoryUrl: process.env.CONTACT_DIRECTORY_URL?.trim() || 'http://127.0.0.1:8100/members?directory=tradehome',
     submissionsDb: process.env.CONTACT_SUBMISSIONS_DB ??
         fileURLToPath(new URL('../contact-submissions.sqlite', import.meta.url)),
     observability: {

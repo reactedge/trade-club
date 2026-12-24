@@ -1,5 +1,4 @@
 import { config } from '../../config';
-import { lookupTraderName } from './directory';
 import { createEnquirySender } from './mail';
 import { ContactPayload } from './payload';
 import { SubmissionAttempts } from './submission-attempts';
@@ -13,16 +12,15 @@ export function createContactSubmission(
     turnstile: Pick<TurnstileVerifier, 'verify'> = new TurnstileVerifier(config.turnstile),
     sendEnquiry = createEnquirySender(config.mail),
     attempts: Pick<SubmissionAttempts, 'claim' | 'hasToken'> = new SubmissionAttempts(config.submissionsDb),
-    traderName = lookupTraderName,
 ) {
     const hostnames = new Set(allowedOrigins.map(origin => origin.toLowerCase()));
 
-    return async (body: unknown, record?: RecordContactEvent, traderId?: unknown): Promise<void> => {
+    return async (body: unknown, record?: RecordContactEvent): Promise<void> => {
         let payload: ContactPayload;
         let enquiry: Enquiry;
         try {
             payload = ContactPayload.read(body);
-            enquiry = payload.readEnquiry(hostnames, traderId);
+            enquiry = payload.readEnquiry(hostnames);
         } catch (error) {
             record?.('contact.validation.failed', errorCode(error));
             throw error;
@@ -46,10 +44,6 @@ export function createContactSubmission(
             throw error;
         }
         record?.('contact.turnstile.succeeded');
-        if (typeof traderId === 'string') {
-            const name = await traderName(traderId);
-            enquiry.message = `Listing: ${name} (ID: ${traderId})\n${enquiry.message}`;
-        }
         if (!attempts.claim(enquiry, payload.turnstileToken)) {
             record?.('contact.duplicate.detected', 'duplicate-submission');
             throw new ContactError(409, 'duplicate-submission', 'An email submission has already been attempted for this enquiry');
