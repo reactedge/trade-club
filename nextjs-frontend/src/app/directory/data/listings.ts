@@ -27,22 +27,17 @@ async function fetchTraders() {
   return catalogue.parse(await response.json());
 }
 
-// Share concurrent reads, but let local catalogue edits appear on the next request.
+// Share concurrent reads and cache successful results for one hour.
 let snapshot: { expires: number; traders: Promise<Trader[]> } | undefined;
 
 export function getTraders() {
   if (!snapshot || snapshot.expires <= Date.now()) {
     snapshot = {
       expires: Date.now() + 3_600_000,
-      traders: fetchTraders()
-        .then(traders => {
-          if (process.env.NODE_ENV === "development") snapshot = undefined;
-          return traders;
-        })
-        .catch(error => {
-          snapshot = undefined;
-          throw error;
-        }),
+      traders: fetchTraders().catch(error => {
+        snapshot = undefined;
+        throw error;
+      }),
     };
   }
   return snapshot.traders;
