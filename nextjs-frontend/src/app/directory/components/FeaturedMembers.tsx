@@ -3,6 +3,7 @@
 import { ArrowUpRight, Bookmark } from "lucide-react";
 import { toggleBookmark } from "../integrations/directoryEvents";
 import { useDirectory } from "../context/DirectoryProvider";
+import UnverifiedBadge from "./UnverifiedBadge";
 
 export default function FeaturedMembers() {
   const { traders, saved, savedOnly } = useDirectory();
@@ -19,6 +20,7 @@ export default function FeaturedMembers() {
             <article key={seller.id}>
               <strong>{seller.category}</strong>
               <h3>{seller.name}</h3>
+              <UnverifiedBadge verified={seller.verified} />
               <p>{seller.description}</p>
               <div className="tc-member-actions">
                 <button
