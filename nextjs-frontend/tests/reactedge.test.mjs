@@ -75,6 +75,8 @@ test("homepage HTML and finder endpoint share the server-configured catalogue", 
   const html = (await response.text()).replace(/<script\b[^>]*>[\s\S]*?<\/script>/gi, "");
   assert.equal(response.status, 200);
   assert.equal(contract("sellerfinder").data.sellers, undefined);
+  assert.doesNotMatch(html, /Poole, Dorset/);
+  assert.match(html, /Find local tradespeople and services/);
   assert.equal(html.match(/class="reactedge-sellerlisting"/g)?.length, 1);
   assert.equal(html.match(/class="sellerCard\b/g)?.length, sellers.length);
   assert.match(html, /aria-label="Saved traders \(0\)"/);
@@ -93,4 +95,5 @@ test("the built contact page includes one form before JavaScript runs", () => {
   assert.match(contact, /href="\/#saved">Saved<\/a>/);
   assert.equal(contact.match(/data-contact-form=/g)?.length, 1);
   assert.match(contact, /<textarea\b/);
+  assert.doesNotMatch(contact, /Poole, Dorset|Poole business listing|Poole directory/);
 });

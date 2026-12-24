@@ -21,7 +21,7 @@ const geistMono = Geist_Mono({
 export const metadata: Metadata = {
   metadataBase: new URL(getSiteUrl()),
   title: siteName,
-  description: "Trader Club is a directory of local tradespeople and service providers serving Poole, Dorset.",
+  description: "Trader Club connects you with independent tradespeople, educators and professional service providers.",
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {

@@ -176,8 +176,8 @@ importers:
         specifier: ^1.2.0
         version: 1.2.0(@next/third-parties@16.5.3(next@16.4.6(@babel/core@7.29.16(supports-color@7.2.0))(@types/node@20.19.43)(react-dom@19.3.0(react@19.3.0))(react@19.3.0))(react@19.3.0))(react@19.3.0)
       '@reactedge/sellerfinder':
-        specifier: file:vendor/reactedge-sellerfinder-2.0.0.tgz
-        version: file:vendor/reactedge-sellerfinder-2.0.0.tgz(react-dom@19.3.0(react@19.3.0))(react@19.3.0)
+        specifier: 2.0.1
+        version: 2.0.1(react-dom@19.3.0(react@19.3.0))(react@19.3.0)
       '@reactedge/sellerlisting':
         specifier: 1.0.0
         version: 1.0.0(react-dom@19.3.0(react@19.3.0))(react@19.3.0)
@@ -1432,9 +1432,8 @@ packages:
       '@next/third-parties': ^16.4.6
       react: ^19.0.0
 
-  '@reactedge/sellerfinder@file:vendor/reactedge-sellerfinder-2.0.0.tgz':
-    resolution: {integrity: sha512-uOgihZqKzZ0kDZA81p/N8tmEpBxWJPD0+5qplvMcRdx9Ulud9M8VSgROOOJREQJ2BB1Zj59hZyRnKryzN/uNEw==, tarball: file:vendor/reactedge-sellerfinder-2.0.0.tgz}
-    version: 2.0.0
+  '@reactedge/sellerfinder@2.0.1':
+    resolution: {integrity: sha512-J7nyweGHrJLP4U+jMuGgUgrZfsH7VkY950FFkIAToywJfF+Cd2B3u4RwcgfGOAVHVmmrGBdYKBmcadm4l3tRMw==}
     peerDependencies:
       react: ^19.2.0
       react-dom: ^19.2.0
@@ -4863,7 +4862,7 @@ snapshots:
       '@next/third-parties': 16.5.3(next@16.4.6(@babel/core@7.29.16(supports-color@7.2.0))(@types/node@20.19.43)(react-dom@19.3.0(react@19.3.0))(react@19.3.0))(react@19.3.0)
       react: 19.3.0
 
-  '@reactedge/sellerfinder@file:vendor/reactedge-sellerfinder-2.0.0.tgz(react-dom@19.3.0(react@19.3.0))(react@19.3.0)':
+  '@reactedge/sellerfinder@2.0.1(react-dom@19.3.0(react@19.3.0))(react@19.3.0)':
     dependencies:
       react: 19.3.0
       react-dom: 19.3.0(react@19.3.0)

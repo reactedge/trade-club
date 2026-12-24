@@ -13,9 +13,9 @@ import "./directory/styles/directory.css";
 
 export const metadata = pageMetadata({
   path: "/",
-  title: "Find local tradespeople and services in Poole, Dorset",
+  title: "Find local tradespeople and services",
   description:
-    "Search by postcode or browse by trade or service to find local providers in Poole. Save listings and visit providers’ websites for quotes or bookings.",
+    "Search by postcode or browse by trade or service to find providers near you. Save listings and visit providers’ websites for quotes or bookings.",
 });
 
 export default async function Home() {

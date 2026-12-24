@@ -1,5 +1,5 @@
 import ContactForm from "@/app/reactedge/widgets/ContactForm";
-import { ArrowRight, MapPin } from "lucide-react";
+import { ArrowRight } from "lucide-react";
 import Link from "next/link";
 import ContentCard from "@/app/directory/components/ContentCard";
 
@@ -7,11 +7,10 @@ export default function Contact() {
   return (
     <>
       <div className="tc-copy tc-contact-copy">
-        <p className="tc-location"><MapPin size={18} /> Poole, Dorset</p>
         <h1>Contact us<span>.</span></h1>
         <p>
-          To list your business, send us your name, postcode and the services
-          you offer. We welcome local tradespeople, professional service
+          To list your business, send us your name, town or city, country, postal code
+          and the services you offer. We welcome local tradespeople, professional service
           providers and educators.
         </p>
         <p>

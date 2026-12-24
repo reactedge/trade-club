@@ -1,9 +1,16 @@
 # ReactEdge widgets
 
-SellerFinder 2.0.0 uses the same package as Artist Club, built from
-ReactEdge commit `5c5e6a6` and installed by pnpm from `nextjs-frontend/vendor/`.
-Keep the widget settings in `nextjs-frontend/src/app/reactedge/contracts/`.
+SellerFinder 2.0.1 is installed from npm. Its contract requires both
+`googleMaps` and `directoryApi`. Keep the widget settings in
+`nextjs-frontend/src/app/reactedge/contracts/`.
 Seller records come from the shared Members API.
+
+TradeHome has no Poole-specific coverage constraint. The SellerFinder contract
+starts with a UK-wide map and `country: "gb"` for postcode searches. The map
+centre, zoom and country are host configuration, not part of the shared API or
+member records. Other national deployments can set their own values. Searching
+across countries in one instance requires a separate SellerFinder capability
+change for country selection or unrestricted location search and distance units.
 
 Set `MEMBER_API_ORIGIN` on the Next.js server (default `http://127.0.0.1:8100`).
 Set `MEMBER_API_DIRECTORY` on the same server to select the catalogue (default `tradehome`).
