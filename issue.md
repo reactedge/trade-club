@@ -1,0 +1,1 @@
+- Local catalogue edits can take up to an hour to appear. Once the members API returns the changes, restart the Next.js dev server to clear its cache immediately.

@@ -6,7 +6,7 @@ import { useDirectory } from "../context/DirectoryProvider";
 
 export default function FeaturedMembers() {
   const { traders, saved, savedOnly } = useDirectory();
-  const members = traders?.filter(seller => !seller.id.startsWith("demo-trader-"));
+  const members = traders?.filter(seller => seller.featured === true);
   if (savedOnly || !members?.length) return null;
 
   return (

@@ -40,24 +40,16 @@
   --finder-control: 46px;
   --finder-gap: 8px;
   --finder-margin: 16px;
-  --finder-rows: 3;
-  --finder-columns: minmax(0, 1fr) auto;
-  --finder-span: 1 / -1;
+  --finder-rows: 4;
+  --finder-columns: minmax(0, 1fr);
   /* The 400px map has a 1px border on each side. */
   min-height: calc(402px + var(--finder-margin) + var(--finder-rows) * var(--finder-control)
     + (var(--finder-rows) - 1) * var(--finder-gap));
 }
-@container finder (min-width: 320px) {
+@container finder (min-width: 300px) {
   .tc-map > div {
     --finder-rows: 2;
     --finder-columns: minmax(0, 1fr) 100px;
-    --finder-span: auto;
-  }
-}
-@container finder (min-width: 540px) {
-  .tc-map > div {
-    --finder-rows: 1;
-    --finder-columns: minmax(0, 1fr) auto auto auto;
   }
 }
 .tc-hero h1 + p,
