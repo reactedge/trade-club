@@ -4,9 +4,21 @@ import { ArrowUpRight, Bookmark } from "lucide-react";
 import { toggleBookmark } from "../integrations/directoryEvents";
 import { useDirectory } from "../context/DirectoryProvider";
 
+// Original homepage selection for catalogues without verification data.
+const originalMembers = new Set([
+  "southern-cross-solar",
+  "wesley-hayman",
+  "david-carey-inspirecc",
+  "french-tuition-hamworthy",
+]);
+
 export default function FeaturedMembers() {
   const { traders, saved, savedOnly } = useDirectory();
-  const members = traders?.filter(seller => !seller.id.startsWith("demo-trader-"));
+  const hasVerification = traders?.some(seller => seller.verified !== undefined);
+  const members = traders?.filter(seller => hasVerification
+    ? seller.verified === true && !seller.id.startsWith("demo-trader-")
+    : originalMembers.has(seller.id)
+  );
   if (savedOnly || !members?.length) return null;
 
   return (

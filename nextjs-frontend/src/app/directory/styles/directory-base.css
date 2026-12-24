@@ -13,40 +13,38 @@ body:has(.tc-home) aside[aria-labelledby="cookie-consent-title"] {
   width: min(88%, 1160px);
   margin: auto;
 }
-#trades .reactedge-sellerlisting .specialityFilter {
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr));
+#trades .specialityFilter {
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 16rem), 1fr));
+  grid-auto-rows: auto;
 }
-#trades .reactedge-sellerlisting .specialityFilter button {
+#trades .specialityFilter button {
+  flex-direction: row;
   justify-content: flex-start;
-  padding: 1.25rem 1rem;
+  min-height: 44px;
+  padding: 0.625rem 0.75rem;
+  text-align: left;
 }
 #trades .specialityFilter svg {
-  width: 2.75rem;
-  height: 2.75rem;
-  stroke-width: 1.9;
+  flex: none;
+  width: 1.5rem;
+  height: 1.5rem;
 }
-#trades .specialityFilter .categoryLabel {
-  font: 750 1.25rem/1.2 var(--font-geist-sans), sans-serif;
-}
-#trades .specialityFilter button:first-child .categoryLabel:not(:has(small))::after {
-  content: "Show all trades and services";
-}
-#trades .specialityFilter .categoryLabel::after,
 #trades .specialityFilter .categoryLabel small {
-  display: block;
-  margin-top: 0.5rem;
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 3;
+  overflow: hidden;
   color: var(--tc-muted);
-  font: 400 0.875rem/1.5 system-ui, sans-serif;
-  text-wrap: pretty;
+  font-size: 0.875rem;
+  line-height: 1.35;
 }
-#trades .specialityFilter button[aria-pressed="true"] .categoryLabel::after,
 #trades .specialityFilter button[aria-pressed="true"] small {
   color: var(--tc-tint);
 }
 .tc-location {
   display: flex;
   align-items: center;
-  color: var(--tc-accent);
+  color: var(--tc-highlight);
   font-weight: 650;
   font-size: 16px;
   gap: 6px;

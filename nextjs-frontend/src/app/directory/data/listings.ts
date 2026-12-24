@@ -11,6 +11,7 @@ const trader = z.object({
   lat: z.number().min(-90).max(90),
   lng: z.number().min(-180).max(180),
   rating: z.number().min(0).max(5).optional(),
+  verified: z.boolean().optional().catch(false),
 });
 
 export type Trader = z.infer<typeof trader>;
@@ -25,17 +26,22 @@ async function fetchTraders() {
   return catalogue.parse(await response.json());
 }
 
-// Share concurrent reads and cache only validated snapshots for one hour.
+// Share concurrent reads, but let local catalogue edits appear on the next request.
 let snapshot: { expires: number; traders: Promise<Trader[]> } | undefined;
 
 export function getTraders() {
   if (!snapshot || snapshot.expires <= Date.now()) {
     snapshot = {
       expires: Date.now() + 3_600_000,
-      traders: fetchTraders().catch(error => {
-        snapshot = undefined;
-        throw error;
-      }),
+      traders: fetchTraders()
+        .then(traders => {
+          if (process.env.NODE_ENV === "development") snapshot = undefined;
+          return traders;
+        })
+        .catch(error => {
+          snapshot = undefined;
+          throw error;
+        }),
     };
   }
   return snapshot.traders;

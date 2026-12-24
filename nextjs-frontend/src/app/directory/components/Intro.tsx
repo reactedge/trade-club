@@ -1,5 +1,6 @@
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
+import { MapPin } from "lucide-react";
 import SellerFinder from "@/app/reactedge/widgets/SellerFinder";
 
 // ReactEdge needs CSS text to style the widget inside its shadow root.
@@ -13,6 +14,7 @@ export default function Intro() {
     <section className="tc-hero" aria-labelledby="finder-title">
       <div className="tc-wrap tc-finder">
         <div className="tc-finder-intro">
+          <p className="tc-location"><MapPin size={18} aria-hidden="true" /> Across the UK</p>
           <h1 id="finder-title">Find local services<span>.</span></h1>
           <p>
             Choose a trade or service, or enter a postcode to find providers near you.

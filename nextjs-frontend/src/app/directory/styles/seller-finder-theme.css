@@ -10,10 +10,6 @@
   gap: var(--finder-gap);
   margin-bottom: var(--finder-margin);
 }
-.sellerSearchForm select:last-of-type,
-.sellerSearchForm button {
-  grid-column: var(--finder-span);
-}
 .sellerSearchForm [role="alert"] {
   grid-column: 1 / -1;
 }

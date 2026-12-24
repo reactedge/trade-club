@@ -30,8 +30,11 @@ async function listen(server) {
 
 test("homepage HTML and finder endpoint share the server-configured catalogue", async t => {
   const sellers = [
-    { id: "trader-a", name: "A & B", category: "Plumbers", lat: 50, lng: -2 },
-    { id: "demo-trader-b", name: "Studio B", category: "Decorators", lat: 51, lng: -1 },
+    { id: "trader-a", name: "A & B", category: "Plumbers", lat: 50, lng: -2, verified: true },
+    { id: "demo-trader-b", name: "Studio B", category: "Decorators", lat: 51, lng: -1, verified: true },
+    { id: "trader-c", name: "Studio C", category: "Decorators", lat: 51, lng: -1, verified: false },
+    { id: "trader-d", name: "Studio D", category: "Decorators", lat: 51, lng: -1 },
+    { id: "trader-e", name: "Studio E", category: "Decorators", lat: 51, lng: -1, verified: "true" },
   ];
   let rows = [sellers[0], sellers[0]];
   let expectedDirectory = "tradehome";
@@ -82,12 +85,26 @@ test("homepage HTML and finder endpoint share the server-configured catalogue", 
   assert.match(html, /aria-label="Saved traders \(0\)"/);
   const [featured, listing] = html.split('id="trades"');
   assert.ok(featured.includes(escapeText(sellers[0].name)));
-  assert.ok(!featured.includes(sellers[1].name));
+  for (const seller of sellers.slice(1)) assert.ok(!featured.includes(seller.name));
   for (const seller of sellers) assert.ok(listing.includes(escapeText(seller.name)));
 
   rows = [];
   const cached = await fetch(origin + "/api/members");
   assert.deepEqual((await cached.json()).map(row => row.id), sellers.map(row => row.id));
+
+  // Refresh the catalogue with the unflagged data shape used by TradeHome.
+  const now = Date.now();
+  t.mock.method(Date, "now", () => now + 3_600_001);
+  rows = [
+    sellers[3],
+    { ...sellers[3], id: "wesley-hayman", name: "Updated member name" },
+  ];
+  const refreshed = await fetch(origin);
+  const [selection, directory] = (await refreshed.text()).split('id="trades"');
+  assert.match(selection, /Featured members/);
+  assert.match(selection, /Updated member name/);
+  assert.doesNotMatch(selection, /Studio D/);
+  assert.match(directory, /Studio D/);
 });
 
 test("the built contact page includes one form before JavaScript runs", () => {
