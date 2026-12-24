@@ -1,8 +1,8 @@
 # ReactEdge widgets
 
-SellerFinder 2.0.0 uses the same package as Artist Club, built from
-ReactEdge commit `5c5e6a6` and installed by pnpm from `nextjs-frontend/vendor/`.
-Keep the widget settings in `nextjs-frontend/src/app/reactedge/contracts/`.
+SellerFinder 2.0.1 is installed from npm. Its contract requires both
+`googleMaps` and `directoryApi`. Keep the widget settings in
+`nextjs-frontend/src/app/reactedge/contracts/`.
 Seller records come from the shared Members API.
 
 TradeHome has no Poole-specific coverage constraint. The SellerFinder contract
