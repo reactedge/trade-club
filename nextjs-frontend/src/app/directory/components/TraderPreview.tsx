@@ -1,4 +1,5 @@
 import type { Trader } from "../data/listings";
+import UnverifiedBadge from "./UnverifiedBadge";
 
 // SellerListing receives its first results via browser events after hydration.
 export default function TraderPreview({ traders }: { traders: Trader[] }) {
@@ -9,6 +10,7 @@ export default function TraderPreview({ traders }: { traders: Trader[] }) {
           <li className="sellerCard" key={trader.id}>
             <span className="sellerCategory">{trader.category}</span>
             <h3>{trader.name}</h3>
+            {trader.verified !== true && <UnverifiedBadge className="sellerBookmark" />}
             <p>{trader.description}</p>
             {trader.website && <a href={trader.website}>Visit {trader.name}</a>}
           </li>

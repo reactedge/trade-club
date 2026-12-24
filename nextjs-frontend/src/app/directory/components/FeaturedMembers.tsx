@@ -3,6 +3,7 @@
 import { ArrowUpRight, Bookmark } from "lucide-react";
 import { toggleBookmark } from "../integrations/directoryEvents";
 import { useDirectory } from "../context/DirectoryProvider";
+import UnverifiedBadge from "./UnverifiedBadge";
 
 export default function FeaturedMembers() {
   const { traders, saved, savedOnly } = useDirectory();
@@ -21,14 +22,16 @@ export default function FeaturedMembers() {
               <h3>{seller.name}</h3>
               <p>{seller.description}</p>
               <div className="tc-member-actions">
-                <button
-                  aria-label={`Save ${seller.name}`}
-                  aria-pressed={bookmarked}
-                  onClick={() => toggleBookmark(seller.id)}
-                >
-                  <Bookmark size={18} fill={bookmarked ? "currentColor" : "none"} aria-hidden />
-                  {bookmarked ? "Saved" : "Save"}
-                </button>
+                {seller.verified === true ? (
+                  <button
+                    aria-label={`Save ${seller.name}`}
+                    aria-pressed={bookmarked}
+                    onClick={() => toggleBookmark(seller.id)}
+                  >
+                    <Bookmark size={18} fill={bookmarked ? "currentColor" : "none"} aria-hidden />
+                    {bookmarked ? "Saved" : "Save"}
+                  </button>
+                ) : <UnverifiedBadge />}
                 {seller.website && /^https?:\/\//i.test(seller.website) && (
                   <a href={seller.website} target="_blank" rel="noopener noreferrer"
                     aria-label={`Website for ${seller.name}`}>

@@ -1,0 +1,20 @@
+.tc-home .tc-unverified:disabled {
+  min-height: 44px;
+  padding: 0.35rem 0.65rem;
+  border: 1px solid var(--tc-border);
+  border-radius: 0.5rem;
+  background: var(--tc-tint);
+  color: var(--tc-action-hover);
+  font-size: 0.8125rem;
+  font-weight: 600;
+  line-height: 1.4;
+  cursor: default;
+}
+
+.sellerCard:has(> header .tc-unverified) > button.sellerBookmark {
+  display: none;
+}
+
+.sellerBookmark.tc-unverified:disabled {
+  white-space: normal;
+}

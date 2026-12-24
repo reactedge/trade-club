@@ -79,8 +79,15 @@ test("homepage HTML and finder endpoint share the server-configured catalogue", 
   assert.match(html, /aria-label="Saved traders \(0\)"/);
   const [featured, listing] = html.split('id="trades"');
   assert.ok(featured.includes(escapeText(sellers[0].name)));
+  assert.match(featured, /<button class="tc-unverified"[^>]*disabled[^>]*>Unverified<\/button>/);
+  const cards = listing.split('<li class="sellerCard">').slice(1);
+  for (const [index, seller] of sellers.entries()) {
+    const card = cards[index].split("</li>")[0];
+    assert.ok(card.includes(escapeText(seller.name)));
+    if (seller.verified === true) assert.doesNotMatch(card, /Unverified/);
+    else assert.match(card, /<button class="sellerBookmark tc-unverified"[^>]*disabled[^>]*>Unverified<\/button>/);
+  }
   for (const seller of sellers.slice(1)) assert.ok(!featured.includes(seller.name));
-  for (const seller of sellers) assert.ok(listing.includes(escapeText(seller.name)));
 
   rows = [];
   const cached = await fetch(origin + "/api/members");
