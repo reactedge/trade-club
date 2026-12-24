@@ -1,11 +1,11 @@
-import styles from "@/styles/directory/verification.module.css";
+import "@/styles/directory/verification.css";
 
 export default function UnverifiedBadge({ className, label = "Unverified" }: {
   className?: string;
   label?: string;
 }) {
   return (
-    <button className={className ? `${className} ${styles.badge}` : styles.badge} type="button" disabled>
+    <button className={className ? `${className} tc-unverified` : "tc-unverified"} type="button" disabled>
       {label}
     </button>
   );
