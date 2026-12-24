@@ -37,21 +37,17 @@ test("homepage HTML and finder endpoint share the server-configured catalogue", 
     { id: "trader-e", name: "Studio E", category: "Decorators", lat: 51, lng: -1, featured: "true" },
   ];
   let rows = [sellers[0], sellers[0]];
-  let expectedDirectory = "tradehome";
+  const path = "/v1/members?directory=test%26club&region=uk";
   const api = createServer((request, response) => {
-    assert.equal(request.url, "/members?directory=" + expectedDirectory);
+    assert.equal(request.url, path);
     response.end(JSON.stringify(rows));
   });
-  const previousOrigin = process.env.MEMBER_API_ORIGIN;
-  const previousDirectory = process.env.MEMBER_API_DIRECTORY;
-  delete process.env.MEMBER_API_DIRECTORY;
+  const previousUrl = process.env.NEXT_PUBLIC_SELLERFINDER_URL;
   t.after(() => {
-    if (previousOrigin === undefined) delete process.env.MEMBER_API_ORIGIN;
-    else process.env.MEMBER_API_ORIGIN = previousOrigin;
-    if (previousDirectory === undefined) delete process.env.MEMBER_API_DIRECTORY;
-    else process.env.MEMBER_API_DIRECTORY = previousDirectory;
+    if (previousUrl === undefined) delete process.env.NEXT_PUBLIC_SELLERFINDER_URL;
+    else process.env.NEXT_PUBLIC_SELLERFINDER_URL = previousUrl;
   });
-  process.env.MEMBER_API_ORIGIN = await listen(api);
+  process.env.NEXT_PUBLIC_SELLERFINDER_URL = (await listen(api)) + path;
   t.after(() => api.close());
   const app = next({ dev: false });
   await app.prepare();
@@ -69,8 +65,6 @@ test("homepage HTML and finder endpoint share the server-configured catalogue", 
     rows = [{ ...sellers[0], id }];
     assert.equal((await fetch(origin + "/api/members")).status, 503);
   }
-  process.env.MEMBER_API_DIRECTORY = "test&club";
-  expectedDirectory = "test%26club";
   rows = sellers;
   const members = await fetch(origin + "/api/members?directory=other");
   assert.deepEqual((await members.json()).map(row => row.id), sellers.map(row => row.id));
