@@ -1,0 +1,6 @@
+{
+  "dependencies": {
+    "@next/third-parties": "^16.5.2",
+    "@reactedge/cookie-consent": "^1.1.0"
+  }
+}
