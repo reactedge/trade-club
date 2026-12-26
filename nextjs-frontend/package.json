@@ -11,6 +11,7 @@
   },
   "dependencies": {
     "@next/third-parties": "^16.5.2",
+    "@reactedge/categoryfeatured": "file:vendor/categoryfeatured-1.0.0.tgz",
     "@reactedge/contactus": "1.0.0",
     "@reactedge/cookie-consent": "^1.3.1",
     "@reactedge/sellerfinder": "2.0.1",

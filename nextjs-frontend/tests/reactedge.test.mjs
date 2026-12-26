@@ -78,6 +78,9 @@ test("homepage HTML and finder endpoint share the server-configured catalogue", 
   assert.equal(html.match(/class="sellerCard\b/g)?.length, sellers.length);
   assert.match(html, /aria-label="Saved traders \(0\)"/);
   const [featured, listing] = html.split('id="trades"');
+  assert.equal(featured.match(/class="categoryfeatured__card"/g)?.length, 1);
+  assert.match(featured, /href="#featured-demo-trader-a"/);
+  assert.match(featured, /<article id="featured-demo-trader-a"/);
   assert.ok(featured.includes(escapeText(sellers[0].name)));
   assert.match(featured, /<button class="tc-unverified"[^>]*disabled[^>]*>Unverified<\/button>/);
   const cards = listing.split('<li class="sellerCard">').slice(1);

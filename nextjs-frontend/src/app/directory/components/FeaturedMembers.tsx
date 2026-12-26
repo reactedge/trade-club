@@ -1,50 +1,50 @@
 "use client";
 
-import ListingActions from "./ListingActions";
-import { ArrowUpRight, Bookmark } from "lucide-react";
-import { toggleBookmark } from "../integrations/directoryEvents";
+import { WidgetComponent } from "@reactedge/categoryfeatured/ssr";
+import "@reactedge/categoryfeatured/styles.css";
+import { useEffect, useRef, useState } from "react";
 import { useDirectory } from "../context/DirectoryProvider";
-import UnverifiedBadge from "./UnverifiedBadge";
+import FeaturedMember from "./FeaturedMember";
+import "@/styles/directory/featured.css";
 
 export default function FeaturedMembers() {
-  const { traders, saved, savedOnly } = useDirectory();
+  const { traders, savedOnly } = useDirectory();
   const members = traders?.filter(seller => seller.featured === true);
+  const root = useRef<HTMLDivElement>(null);
+  const [overflow, setOverflow] = useState(false);
+
+  useEffect(() => {
+    const track = root.current?.querySelector<HTMLElement>(".categoryfeatured__track");
+    if (!track) return;
+    const observer = new ResizeObserver(() => setOverflow(track.scrollWidth > track.clientWidth));
+    observer.observe(track);
+    return () => observer.disconnect();
+  }, [savedOnly, members?.length]);
+
+  function browse(direction: number) {
+    const track = root.current?.querySelector(".categoryfeatured__track");
+    if (track) track.scrollBy({ left: direction * track.clientWidth, behavior: "smooth" });
+  }
+
   if (savedOnly || !members?.length) return null;
+  const cards = members.map(({ id, name }) => ({
+    type: "cms",
+    title: name,
+    link: `#featured-${encodeURIComponent(id)}`,
+    thumbnail: "/trader.svg",
+  }));
+  const contract = { data: { title: "Featured members", cards }, settings: { colour: "var(--tc-text)" } };
 
   return (
-    <section className="tc-featured" aria-labelledby="featured-title">
-      <h2 id="featured-title">Featured members</h2>
-      <div className="tc-cards">
-        {members.map(seller => {
-          const bookmarked = saved.some(item => item.id === seller.id);
-          return (
-            <article key={seller.id}>
-              <strong>{seller.category}</strong>
-              <h3>{seller.name}</h3>
-              <p>{seller.description}</p>
-              <div className="tc-member-actions">
-                {seller.verified === true ? (
-                  <button
-                    aria-label={`Save ${seller.name}`}
-                    aria-pressed={bookmarked}
-                    onClick={() => toggleBookmark(seller.id)}
-                  >
-                    <Bookmark size={18} fill={bookmarked ? "currentColor" : "none"} aria-hidden />
-                    {bookmarked ? "Saved" : "Save"}
-                  </button>
-                ) : <UnverifiedBadge />}
-                {seller.website && /^https?:\/\//i.test(seller.website) && (
-                  <a href={seller.website} target="_blank" rel="noopener noreferrer"
-                    aria-label={`Website for ${seller.name}`}>
-                    Website <ArrowUpRight size={16} aria-hidden />
-                  </a>
-                )}
-              </div>
-              <ListingActions trader={seller} />
-            </article>
-          );
-        })}
-      </div>
-    </section>
+    <div className="tc-featured" ref={root}>
+      {overflow && (
+        <nav className="tc-featured-browse" aria-label="Browse featured members">
+          <button type="button" aria-controls="categoryfeatured-list" aria-label="Previous members" onClick={() => browse(-1)}>‹</button>
+          <button type="button" aria-controls="categoryfeatured-list" aria-label="More members" onClick={() => browse(1)}>›</button>
+        </nav>
+      )}
+      <WidgetComponent contract={contract} />
+      {members.map(seller => <FeaturedMember key={seller.id} seller={seller} />)}
+    </div>
   );
 }
