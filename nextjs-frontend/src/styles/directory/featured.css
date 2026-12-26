@@ -1,0 +1,120 @@
+.tc-featured {
+  position: relative;
+  padding: 20px 0;
+  border-bottom: 1px solid var(--tc-divider);
+  overflow-wrap: anywhere;
+}
+.tc-featured .categoryfeatured {
+  margin: 0;
+}
+.tc-featured .categoryfeatured__title {
+  font-size: 1.375rem;
+  padding-right: 6rem;
+  margin-bottom: 12px;
+}
+.tc-featured .categoryfeatured__track {
+  display: flex;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  gap: 16px;
+  padding-bottom: 6px;
+  scrollbar-width: thin;
+}
+.tc-featured .categoryfeatured__item {
+  flex: 0 0 min(16rem, 85%);
+  scroll-snap-align: start;
+}
+.tc-featured .categoryfeatured__card {
+  height: 100%;
+  min-height: 60px;
+  padding: 8px 12px;
+  border-color: var(--tc-border);
+}
+.tc-featured .categoryfeatured__image {
+  flex-basis: 30px;
+  width: 30px;
+  height: 30px;
+}
+.tc-featured .categoryfeatured__card:is(:hover, :focus-visible) {
+  background: var(--tc-tint);
+  border-color: var(--tc-action);
+  outline-offset: -3px;
+}
+.tc-featured-browse {
+  position: absolute;
+  top: 16px;
+  right: 0;
+  z-index: 1;
+  display: flex;
+  gap: 8px;
+}
+@media (max-width: 640px) {
+  .tc-featured-browse {
+    display: none;
+  }
+}
+.tc-featured-browse button,
+.tc-featured .categoryfeatured__arrow,
+.tc-featured-close {
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  color: var(--tc-action);
+  background: var(--tc-tint);
+  font-size: 24px;
+  line-height: 1;
+}
+.tc-featured article {
+  display: none;
+  scroll-margin-top: 160px;
+  padding: 16px;
+  border: 1px solid var(--tc-border);
+  border-radius: 12px;
+}
+.tc-featured article:target {
+  display: block;
+}
+.tc-featured-close {
+  float: right;
+}
+.tc-featured strong {
+  color: var(--tc-accent);
+  font-size: 14px;
+}
+.tc-featured h3 {
+  font-size: 21px;
+  font-weight: 680;
+}
+.tc-featured p {
+  margin: 8px 0;
+  color: var(--tc-muted);
+}
+.tc-member-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-top: auto;
+}
+.tc-member-actions button,
+.tc-member-actions a {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  min-height: 44px;
+  color: var(--tc-action);
+  font-weight: 600;
+}
+.tc-member-actions button {
+  padding: 6px 10px;
+  border-radius: 9px;
+  background: var(--tc-tint);
+}
+.tc-member-actions button:hover,
+.tc-member-actions button[aria-pressed="true"] {
+  color: white;
+  background: var(--tc-action);
+}
