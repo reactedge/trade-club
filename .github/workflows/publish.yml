@@ -30,19 +30,15 @@ jobs:
       - run: pnpm install --frozen-lockfile
       - run: pnpm run typecheck
 
-  deploy-contact-api:
-    needs: typecheck
-    uses: ./.github/workflows/deploy-contact-api.yml
-    secrets: inherit
-
   release:
-    needs: deploy-contact-api
+    needs: typecheck
     runs-on: ubuntu-latest
     environment: reactedge
 
     env:
       SSH_HOST: ${{ secrets.WIDGET_SSH_HOST }}
       SSH_USER: ${{ secrets.WIDGET_SSH_USER }}
+      FRONTEND_DIR: /var/www/${{ github.event.repository.name }}/nextjs-frontend
 
     steps:
       - name: Checkout
@@ -75,13 +71,13 @@ jobs:
             --exclude "node_modules" \
             --exclude ".next" \
             nextjs-frontend/ \
-            "$SSH_USER@$SSH_HOST:/var/www/trader/nextjs-frontend/"
+            "$SSH_USER@$SSH_HOST:$FRONTEND_DIR/"
 
       - name: Install, build and restart
         run: |
-          ssh "$SSH_USER@$SSH_HOST" 'bash -se' << 'EOF'
+          ssh "$SSH_USER@$SSH_HOST" "bash -se -- '$FRONTEND_DIR'" << 'EOF'
             set -eu
-            cd /var/www/trader/nextjs-frontend
+            cd "$1"
 
             pnpm install --frozen-lockfile
             pnpm run build

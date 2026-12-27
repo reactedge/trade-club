@@ -88,7 +88,7 @@ export async function POST(request: Request) {
         body = Buffer.from(JSON.stringify(payload));
     }
 
-    const endpoint = process.env.CONTACT_MESSAGE_SERVICE_URL;
+    const endpoint = process.env.CONTACT_MESSAGE_SERVICE_URL?.trim();
     if (!endpoint) {
         return Response.json({ error: "Message service unavailable." }, { status: 503, headers });
     }
@@ -102,16 +102,12 @@ export async function POST(request: Request) {
             signal: AbortSignal.timeout(25_000),
         });
 
-        console.log("[Contact API] Response status:", response.status);
-
-        if (response.status === 200) {
+        if (response.status === 200 || response.status === 204) {
             await response.body?.cancel().catch(() => { });
             return new Response(null, { status: 204, headers });
         }
 
         if (response.status >= 400 && response.status < 600) {
-            console.log("[Contact API] Error response received");
-
             const error = await response.json().catch(() => null);
             if (typeof error?.error === "string") {
                 return Response.json({
@@ -120,9 +116,7 @@ export async function POST(request: Request) {
                 }, { status: response.status, headers });
             }
         }
-    } catch (error) {
-        console.error("[Contact API] Fetch failed:", error);
-
+    } catch {
         // The relay makes a single submission even if the outcome is unknown.
     }
 
