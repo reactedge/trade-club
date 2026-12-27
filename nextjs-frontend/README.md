@@ -22,13 +22,17 @@ This project uses [`next/font`](https://nextjs.org/docs/app/building-your-applic
 
 ## Contact form submissions
 
-The Contact us and Teach with us widgets submit JSON to `POST /api/send/message`.
-Set `CONTACT_MESSAGE_SERVICE_URL` in the Next.js server environment to the full
-URL of the [Contact API submission endpoint](../contact-api/README.md), for example
-`http://localhost:8001/send/message` when running both services locally. The
-relay accepts JSON bodies up to 32 KiB and forwards them to the Contact API.
-The API validates the form and Turnstile token before sending the email.
-A successful upstream response returns HTTP 204 to the widget.
+The contact, report and claim forms post JSON to `/api/send/message`.
+The production PM2 configuration defaults `CONTACT_MESSAGE_SERVICE_URL` to
+`https://contact.reactedge.net/service/send/message`. For local development, copy
+the setting from `.env.example` or point it at a mock. Use HTTPS directly
+because the proxy rejects redirects. Without a configured URL, submissions
+return HTTP 503. Set `NEXT_PUBLIC_CLOUDFLARE_KEY` before building.
+
+The proxy accepts up to 32 KiB of JSON and resolves listing IDs and names
+from the catalogue for reports and claims. Upstream HTTP 200 or 204 returns
+204 to the widget. Run `pnpm build && node --test tests/reactedge.test.mjs`
+to exercise the proxy with a local mock.
 
 For a widget hosted on a different origin, set its `data.endpoint` to the
 absolute Next.js endpoint URL and set `NEXT_PUBLIC_CONTACT_MESSAGE_ALLOWED_ORIGIN` in

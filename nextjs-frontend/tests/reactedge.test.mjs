@@ -116,14 +116,21 @@ test("homepage HTML and finder endpoint share the server-configured catalogue", 
   assert.doesNotMatch(await missing.text(), /data-contact-form/);
 
   let submitted;
+  let upstreamStatus = 200;
   const inbox = createServer(async (request, response) => {
+    assert.equal(request.method, "POST");
+    assert.equal(request.url, "/service/send/message");
     let body = "";
     for await (const chunk of request) body += chunk;
     submitted = JSON.parse(body);
-    response.end("{}");
+    response.statusCode = upstreamStatus;
+    response.end();
   });
   const previousEndpoint = process.env.CONTACT_MESSAGE_SERVICE_URL;
-  process.env.CONTACT_MESSAGE_SERVICE_URL = await listen(inbox);
+  const service = new URL(read(".env.example").match(/^CONTACT_MESSAGE_SERVICE_URL=(.+)$/m)[1]);
+  assert.equal(service.origin, "https://contact.reactedge.net");
+  const endpoint = (await listen(inbox)) + service.pathname;
+  delete process.env.CONTACT_MESSAGE_SERVICE_URL;
   t.after(() => {
     inbox.close();
     if (previousEndpoint === undefined) delete process.env.CONTACT_MESSAGE_SERVICE_URL;
@@ -133,11 +140,15 @@ test("homepage HTML and finder endpoint share the server-configured catalogue", 
     origin: "tradehome.club", turnstileToken: "test-token",
     fields: { name: "Jane", email: "jane@example.com", message: "Please review" },
   };
-  const submit = (id, payload) => fetch(origin + "/api/send/message?trader=" + encodeURIComponent(id), {
+  const relay = origin + contract("contactus").data.endpoint;
+  const submit = (id, payload) => fetch(id ? relay + "?trader=" + encodeURIComponent(id) : relay, {
     method: "POST",
     headers: { "Content-Type": "application/json" },
     body: JSON.stringify(payload),
   });
+  const general = { ...contact, category: "general" };
+  assert.equal((await submit(null, general)).status, 503);
+  process.env.CONTACT_MESSAGE_SERVICE_URL = endpoint;
   const reportPayload = { ...contact, category: "report-closed" };
   assert.equal((await submit("missing", reportPayload)).status, 404);
   assert.equal((await submit(sellers[0].id, { ...reportPayload, fields: null })).status, 400);
@@ -154,6 +165,12 @@ test("homepage HTML and finder endpoint share the server-configured catalogue", 
       fields: { ...payload.fields, traderId: seller.id, traderName: seller.name },
     });
   }
+
+  upstreamStatus = 204;
+  assert.equal((await submit(null, general)).status, 204);
+  assert.deepEqual(submitted, general);
+  upstreamStatus = 502;
+  assert.equal((await submit(null, general)).status, 502);
 
   rows = [];
   const cached = await fetch(origin + "/api/members");
