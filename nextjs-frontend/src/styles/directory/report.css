@@ -63,7 +63,7 @@
   margin-top: 3px;
   accent-color: var(--tc-action);
 }
-.tc-info .contact__field:has([data-field-name="authorised"]) {
+.tc-info .contact__field:has([data-field-name="authorised"], [data-field-name="business"]) {
   display: none;
 }
 .tc-claim-confirm:has(~ div .reactedge-contactus):not(:has(~ div [data-contact-form])) {

@@ -83,6 +83,7 @@ export async function POST(request: Request) {
         if (!trader) {
             return Response.json({ error: "Listing unavailable." }, { status: traders ? 404 : 503, headers });
         }
+        if (payload.category.startsWith("report-")) payload.fields.business = trader.name;
         payload.fields.traderId = trader.id;
         payload.fields.traderName = trader.name;
         body = Buffer.from(JSON.stringify(payload));
