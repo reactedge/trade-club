@@ -36,7 +36,10 @@ export default function ContactForm({ listing }: { listing?: Listing }) {
       intro: claim ? "Choose an option and tell us how you’re connected to the business." : "Choose a reason and tell us what needs to change.",
       endpoint: `${contact.data.endpoint}?trader=${encodeURIComponent(listing.id)}`,
       categories: claim ? claimCategories : reportCategories,
-      fields: claim ? [...contact.data.fields, { name: "authorised", label: "Authorisation" }] : contact.data.fields,
+      fields: [
+        ...contact.data.fields,
+        claim ? { name: "authorised", label: "Authorisation" } : { name: "business", label: "Business name" },
+      ],
     },
   } : contact;
 
@@ -48,6 +51,7 @@ export default function ContactForm({ listing }: { listing?: Listing }) {
     form.id = "listing-enquiry";
     const reason = form.querySelector("select");
     if (reason) reason.required = true;
+    if (listing?.kind === "report") syncField(form, "business", listing.name);
     setReady(true);
   }
 
@@ -56,12 +60,13 @@ export default function ContactForm({ listing }: { listing?: Listing }) {
       {listing && (
         <label className="tc-report-business">
           Business name
-          <input form="listing-enquiry" name="traderName" value={listing.name} readOnly />
+          <input form="listing-enquiry" name={claim ? "traderName" : "business"} value={listing.name} readOnly />
         </label>
       )}
       {claim && (
         <label className="tc-claim-confirm">
-          <input type="checkbox" form="listing-enquiry" required disabled={!ready} onChange={event => syncAuthorisation(event.currentTarget)} />
+          <input type="checkbox" form="listing-enquiry" required disabled={!ready}
+            onChange={({ currentTarget }) => syncField(currentTarget.form, "authorised", currentTarget.checked ? "true" : "")} />
           {declaration}
         </label>
       )}
@@ -73,12 +78,11 @@ export default function ContactForm({ listing }: { listing?: Listing }) {
   );
 }
 
-// ContactUs accepts string fields only. Forward the checkbox state through
-// its controlled input so the API receives an explicit confirmation.
-function syncAuthorisation(checkbox: HTMLInputElement) {
-  const field = checkbox.form?.querySelector<HTMLInputElement>('[data-field-name="authorised"]');
+// ContactUs serialises controlled string fields only. Mirror the external controls into widget state.
+function syncField(form: Element | null, name: "authorised" | "business", value: string) {
+  const field = form?.querySelector<HTMLInputElement>(`[data-field-name="${name}"]`);
   if (!field) return;
   const setter = Object.getOwnPropertyDescriptor(HTMLInputElement.prototype, "value")?.set;
-  setter?.call(field, checkbox.checked ? "true" : "");
+  setter?.call(field, value);
   field.dispatchEvent(new Event("input", { bubbles: true }));
 }

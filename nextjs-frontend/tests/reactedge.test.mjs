@@ -99,6 +99,7 @@ test("homepage HTML and finder endpoint share the server-configured catalogue", 
   const form = (await report.text()).replace(/<script\b[^>]*>[\s\S]*?<\/script>/gi, "");
   assert.match(form, /Business name<input[^>]*readOnly=""[^>]*value="A &amp; B"/i);
   assert.match(form, /data-contact-form/);
+  assert.match(form, /data-field-name="business"/);
   for (const reason of ["Incorrect business information", "Business no longer trading", "Request removal of this listing", "Other issue"]) {
     assert.ok(form.includes(reason));
   }
@@ -149,7 +150,7 @@ test("homepage HTML and finder endpoint share the server-configured catalogue", 
   const general = { ...contact, category: "general" };
   assert.equal((await submit(null, general)).status, 503);
   process.env.CONTACT_MESSAGE_SERVICE_URL = endpoint;
-  const reportPayload = { ...contact, category: "report-closed" };
+  const reportPayload = { ...contact, category: "report-closed", fields: { ...contact.fields, business: sellers[0].name } };
   assert.equal((await submit("missing", reportPayload)).status, 404);
   assert.equal((await submit(sellers[0].id, { ...reportPayload, fields: null })).status, 400);
   assert.equal(submitted, undefined);
@@ -159,6 +160,7 @@ test("homepage HTML and finder endpoint share the server-configured catalogue", 
     [sellers[1], { ...contact, category: "claim-owner", fields: { ...contact.fields, authorised: "true" } }],
   ]) {
     const fields = { ...payload.fields, traderId: "wrong-id", traderName: "Wrong name" };
+    if (payload === reportPayload) fields.business = "Wrong business";
     assert.equal((await submit(seller.id, { ...payload, fields })).status, 204);
     assert.deepEqual(submitted, {
       ...payload,
@@ -195,7 +197,7 @@ test("the built contact page includes one form before JavaScript runs", () => {
   const contact = page("contact");
   assert.match(contact, /href="\/#saved">Saved<\/a>/);
   assert.equal(contact.match(/data-contact-form=/g)?.length, 1);
-  assert.doesNotMatch(contact, /name="traderName"/);
+  assert.doesNotMatch(contact, /name="traderName"|data-field-name="business"/);
   assert.match(contact, /<textarea\b/);
   assert.doesNotMatch(contact, /Poole, Dorset|Poole business listing|Poole directory/);
 });
