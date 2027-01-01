@@ -1,16 +1,19 @@
+import JsonLdBlock from "@/app/reactedge/widgets/JsonLdBlock";
+import page from "@/app/reactedge/contracts/cmsblock/page-claim.json";
 import { pageMetadata } from "@/lib/page-metadata";
 import ListingEnquiry from "@/components/ListingEnquiry";
 
 export const metadata = {
-  ...pageMetadata({
-    path: "/claim",
-    title: "Claim my business",
-    description: "Request a manual review of your claim to a business listing.",
-  }),
+  ...pageMetadata("/claim", page.data.structured.initialContent),
   robots: { index: false },
 };
 
 export default async function ClaimPage({ searchParams }: PageProps<"/claim">) {
   const { trader } = await searchParams;
-  return <ListingEnquiry id={trader} kind="claim" />;
+  return (
+    <>
+      <JsonLdBlock metadata={metadata} />
+      <ListingEnquiry id={trader} kind="claim" />
+    </>
+  );
 }

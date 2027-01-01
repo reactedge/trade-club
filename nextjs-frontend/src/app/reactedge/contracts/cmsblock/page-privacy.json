@@ -1,0 +1,35 @@
+{
+  "integration": {
+    "requires": [
+      "cmsblockApi"
+    ]
+  },
+  "data": {
+    "structured": {
+      "blockId": "page-privacy",
+      "templateId": "webpage",
+      "fields": [
+        {
+          "key": "title",
+          "label": "Page title",
+          "type": "text"
+        },
+        {
+          "key": "description",
+          "label": "Description",
+          "type": "textarea"
+        },
+        {
+          "key": "image",
+          "label": "Image URL",
+          "type": "text"
+        }
+      ],
+      "initialContent": {
+        "title": "Privacy policy",
+        "description": "Learn how Trader Club handles postcode searches, saved traders and contact messages, and how to manage your analytics choices.",
+        "image": ""
+      }
+    }
+  }
+}

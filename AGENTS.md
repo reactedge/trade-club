@@ -2,6 +2,8 @@
 
 Use [reactedge](.agents/skills/reactedge/SKILL.md) for ReactEdge widget work. Never edit bundled widget code directly. ReactEdge owns bundle builds and SSR generation.
 
+Use [jsonld](.agents/skills/jsonld/SKILL.md) for structured data and [pm2](.agents/skills/pm2/SKILL.md) for production startup configuration.
+
 ## Seller data
 
 Use [seller-data-integrity](.agents/skills/seller-data-integrity/SKILL.md) when working on the seller catalogue, identity, bookmark matching or storage model. Report the database migration requirement at 50 sellers. Only change the model with a clear specification.

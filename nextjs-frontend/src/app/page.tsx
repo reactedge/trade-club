@@ -1,3 +1,5 @@
+import JsonLdBlock from "@/app/reactedge/widgets/JsonLdBlock";
+import page from "@/app/reactedge/contracts/cmsblock/page-home.json";
 import { connection } from "next/server";
 import { getTraders } from "./directory/data/listings";
 import FeaturedMembers from "@/app/directory/components/FeaturedMembers";
@@ -11,12 +13,7 @@ import HowItWorks from "@/app/directory/components/HowItWorks";
 import SiteFooter from "@/app/directory/components/SiteFooter";
 import "./directory/styles/directory.css";
 
-export const metadata = pageMetadata({
-  path: "/",
-  title: "Find local tradespeople and services",
-  description:
-    "Search by postcode or browse by trade or service to find providers near you. Save listings and visit providers’ websites for quotes or bookings.",
-});
+export const metadata = pageMetadata("/", page.data.structured.initialContent);
 
 export default async function Home() {
   await connection();
@@ -25,6 +22,7 @@ export default async function Home() {
   return (
     <div className="tc-home" id="top">
       <link rel="icon" sizes="any" type="image/svg+xml" href="/trader.svg" />
+      <JsonLdBlock metadata={metadata} />
       <DirectoryProvider traders={traders}>
         <SiteHeader directory />
         <main>
