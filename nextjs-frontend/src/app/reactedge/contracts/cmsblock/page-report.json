@@ -1,0 +1,35 @@
+{
+  "integration": {
+    "requires": [
+      "cmsblockApi"
+    ]
+  },
+  "data": {
+    "structured": {
+      "blockId": "page-report",
+      "templateId": "webpage",
+      "fields": [
+        {
+          "key": "title",
+          "label": "Page title",
+          "type": "text"
+        },
+        {
+          "key": "description",
+          "label": "Description",
+          "type": "textarea"
+        },
+        {
+          "key": "image",
+          "label": "Image URL",
+          "type": "text"
+        }
+      ],
+      "initialContent": {
+        "title": "Report a listing issue",
+        "description": "Tell Trader Club about a business listing that needs review.",
+        "image": ""
+      }
+    }
+  }
+}

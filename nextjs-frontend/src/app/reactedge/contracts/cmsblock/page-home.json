@@ -1,0 +1,35 @@
+{
+  "integration": {
+    "requires": [
+      "cmsblockApi"
+    ]
+  },
+  "data": {
+    "structured": {
+      "blockId": "page-home",
+      "templateId": "webpage",
+      "fields": [
+        {
+          "key": "title",
+          "label": "Page title",
+          "type": "text"
+        },
+        {
+          "key": "description",
+          "label": "Description",
+          "type": "textarea"
+        },
+        {
+          "key": "image",
+          "label": "Image URL",
+          "type": "text"
+        }
+      ],
+      "initialContent": {
+        "title": "Find local tradespeople and services",
+        "description": "Search by postcode or browse by trade or service to find providers near you. Save listings and visit providers’ websites for quotes or bookings.",
+        "image": ""
+      }
+    }
+  }
+}

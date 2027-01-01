@@ -1,14 +1,15 @@
 import type { Metadata } from "next";
+import website from "@/app/reactedge/contracts/cmsblock/website.json";
 
-export const siteName = "Trader Club";
+export const { name: siteName, description: siteDescription } = website.data.structured.initialContent;
 
 type PageDetails = {
   title: string;
   description: string;
-  path: string;
+  image: string;
 };
 
-export function pageMetadata({ title, description, path }: PageDetails): Metadata {
+export function pageMetadata(path: string, { title, description, image }: PageDetails) {
   const fullTitle = `${title} | ${siteName}`;
 
   return {
@@ -22,6 +23,7 @@ export function pageMetadata({ title, description, path }: PageDetails): Metadat
       title: fullTitle,
       description,
       url: path,
+      images: image ? [image] : undefined,
     },
-  };
+  } satisfies Metadata;
 }
