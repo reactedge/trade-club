@@ -36,12 +36,12 @@ export default function Privacy() {
             Cloudflare Turnstile to check for spam. Please leave out payment
             details and other sensitive information.
           </p>
-          <h2>Analytics and cookies</h2>
+          <h2 id="cookies">Analytics and cookies</h2>
           <p>
             We store your analytics choice in this browser. If you accept
             analytics, we load Google Tag Manager to help us understand how
-            people use the site. Clear this site’s data and reload the page
-            to choose again.
+            people use the site. To change your choice, select Cookie settings
+            at the bottom of any page. Select Reject analytics to withdraw consent.
           </p>
           <h2>Visiting a trader’s website</h2>
           <p>

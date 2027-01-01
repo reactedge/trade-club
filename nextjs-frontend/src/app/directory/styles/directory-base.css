@@ -3,7 +3,7 @@
   color: var(--tc-text);
   font-family: var(--font-geist-sans), Arial, sans-serif;
 }
-body:has(.tc-home) aside[aria-labelledby="cookie-consent-title"] {
+body:has(.tc-home) .cookie-consent {
   padding: 16px;
 }
 .tc-home button {
@@ -98,4 +98,11 @@ body:has(.tc-home) aside[aria-labelledby="cookie-consent-title"] {
   .tc-home h2 {
     font-size: 26px;
   }
+}
+
+/* Keep the settings button and its current status clear of footer links. */
+body:has(.tc-home) .cookie-consent-settings {
+  position: static;
+  align-self: center;
+  margin-bottom: 24px;
 }
