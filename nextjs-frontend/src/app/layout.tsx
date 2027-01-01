@@ -34,7 +34,11 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         <div className="flex-1">
           {children}
         </div>
-        <CookieConsent gtmId={process.env.NEXT_PUBLIC_GTM_ID} storageKey="trader-club:analytics-consent" />
+        <CookieConsent
+          gtmId={process.env.NEXT_PUBLIC_GTM_ID}
+          storageKey={process.env.NEXT_PUBLIC_GTM_COOKIE?.trim() || "trader-club:analytics-consent"}
+          privacyPolicyUrl="/privacy#cookies"
+        />
       </body>
     </html>
   );
